@@ -1,0 +1,45 @@
+---
+title: "Try to break this result"
+jupyter: python3
+format:
+  html:
+    css: [design/generated/tokens.css, site/site.css, tryit.css]
+---
+
+```{python}
+#| output: asis
+import json
+from _numbers import V, n
+
+counts = json.dumps({"n30": V["players_30"], "x30": V["day7_returned_30"], "n40": V["players_40"],
+                     "x40": V["day7_returned_40"], "gap": V["gap"], "limit": 0.5})
+light, usual = V["light_rate"], V["day7_rate_30"]
+at = lambda share: f"calc(12px + {share / 100:.4f} * (100% - 24px))"      # where the slider's handle sits
+FENCE = "`" * 3                                  # raw HTML, so Quarto leaves it alone
+print(f"""{FENCE}{{=html}}
+<div class="tryit">
+<script type="application/json" id="counts">{counts}</script>
+<p class="intro">The two groups are {n("gap")} players apart. What if some gate-30 players were never recorded?</p>
+<p class="ask">Suppose <input id="missing" class="field" type="number" inputmode="numeric" min="0" max="3000" step="1" value="0" aria-label="Players missing from the gate-30 group, 0 to 3,000"> players went missing from the gate-30 group, <span class="keep">and <input id="share" class="field short" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="0" aria-label="Percent of them who came back on day 7">%</span> of them came back on day 7.</p>
+<div class="sliders">
+  <div class="slide"><label for="missing-slide">Missing players</label>
+    <input id="missing-slide" type="range" min="0" max="3000" step="1" value="0">
+    <div class="marks"><span class="mark gap" style="left:{at(100 * V["gap"] / 3000)}">{n("gap")}, the gap we saw</span></div></div>
+  <div class="slide"><label for="share-slide">Share of them who came back</label>
+    <input id="share-slide" type="range" min="0" max="100" step="1" value="0">
+    <div class="marks"><span class="mark" style="left:{at(usual)}">{usual:.0f}% average player</span><span class="mark low" style="left:{at(light)}">{light:.0f}% players with under 30 rounds</span></div></div>
+  <div class="buttons"><button id="harshest" type="button">Our harshest case</button><button id="real" type="button">Back to the real data</button></div>
+</div>
+<section class="result">
+  <p class="label"></p><p class="answer" aria-live="polite"></p><p class="context" aria-live="polite"></p>
+  <div class="verdicts">
+    <p id="worse">Is gate 40 clearly worse?<b></b><span></span></p>
+    <p id="passes">Does gate 40 pass our 0.5-point rule?<b></b><span></span></p>
+  </div>
+  <figure><figcaption>Day-7 change, in percentage points. Line: true changes that fit the numbers reasonably well (95% interval).</figcaption><svg role="img"></svg></figure>
+</section>
+<p class="limits">This page tests one story: missing gate-30 players. It can’t test other kinds of bias. Part of the real drop may have been there before the gate: <a href="memo.html#the-main-doubt">see the memo</a>. The 0.5-point limit is our own illustrative choice. Source: Cookie Cats A/B test, Kaggle.</p>
+</div>
+<script type="module" src="tryit_view.js"></script>
+{FENCE}""")
+```

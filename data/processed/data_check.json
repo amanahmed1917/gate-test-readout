@@ -1,0 +1,45 @@
+{
+  "rows": 90189,
+  "sha256": "5ab54d761fbddcd50de7b88e4eaf7837cba4569474f50c043a4d17ee342c46bd",
+  "checks": {
+    "Rows (one per player)": {
+      "found": "90,189",
+      "result": "PASS"
+    },
+    "Duplicate userids": {
+      "found": 0,
+      "result": "PASS"
+    },
+    "Missing values (blank or NA-style)": {
+      "found": 0,
+      "result": "PASS"
+    },
+    "Cells with stray spaces": {
+      "found": 0,
+      "result": "PASS"
+    },
+    "Versions": {
+      "found": "gate_30, gate_40",
+      "result": "PASS"
+    },
+    "Values in retention_1": {
+      "found": "False, True",
+      "result": "PASS"
+    },
+    "Values in retention_7": {
+      "found": "False, True",
+      "result": "PASS"
+    },
+    "Rounds that are not whole numbers of 0 or more": {
+      "found": 0,
+      "result": "PASS"
+    }
+  },
+  "oddities": {
+    "most_rounds_by_one_player": 49854,
+    "second_most_rounds": 2961,
+    "group_of_that_player": "gate_30",
+    "players_with_0_rounds": 3994,
+    "players_with_0_rounds_marked_as_returned_on_day_1_or_7": 111
+  }
+}

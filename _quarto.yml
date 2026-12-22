@@ -1,0 +1,35 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - design/generated/web/*
+    - tryit_view.js
+    - gate_logic.js
+    - figures/**
+    - slides.pdf
+    - memo.pdf
+    - "!_archive/**"
+    - "!_review/**"
+  render:
+    - index.qmd
+    - tryit.qmd
+    - slides.qmd
+    - memo.qmd
+
+lang: en-SG
+execute:
+  echo: false
+  warning: false
+
+format:
+  html:
+    theme: none
+    minimal: true
+    toc: false
+    css: [design/generated/tokens.css, site/site.css, memo.css]
+    include-in-header:
+      text: |
+        <link rel="preload" href="design/generated/web/source-serif-4.woff" as="font" type="font/woff" crossorigin>
+        <link rel="preload" href="design/generated/web/inter.woff" as="font" type="font/woff" crossorigin>
+    include-before-body: site/nav.html
+    include-after-body: site/footer.html

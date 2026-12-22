@@ -1,0 +1,114 @@
+---
+title: "Keep the first gate at level 30"
+jupyter: python3
+title-slide-attributes:
+  data-visibility: hidden
+format:
+  revealjs:
+    theme: [default, slides.scss, design/generated/_tokens.scss]   # Quarto reads the last one first
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    controls: true
+    controls-layout: bottom-right
+    progress: false
+    slide-number: false
+    transition: none
+    hash: true
+    embed-resources: false
+    menu: false
+    auto-stretch: false
+    include-in-header: []
+    include-before-body: []
+    include-after-body: []
+---
+
+```{python}
+#| include: false
+from _numbers import *
+```
+
+## Keep the first gate at level 30 {.opening}
+
+[The gate-40 group came back less on day 7, and a later gate is not shown to be safe.]{.lead}
+
+![](figures/slides/01_answer.svg){.chart fig-alt="1,000 installs drawn as squares. 182 came back in the gate-40 group. 8 more came back in the gate-30 group."}
+
+[An independent readout of a public practice dataset, written as if for the product manager. Aman Ahmed.]{.src}
+
+## `{python} n("players_total")` new players were split between two gates
+
+[At a gate, players wait or pay to go on. The question: how many came back 7 days after installing?]{.sub}
+
+![](figures/slides/02_groups.svg){.chart fig-alt="Two paths through the levels. 44,700 players met their first gate at level 30, the existing gate. 45,489 met it at level 40, the change tested."}
+
+[Reportedly assigned at random by the studio. Source: Cookie Cats A/B test, Kaggle.]{.src}
+
+## The gate-40 group had `{python} n("day7_per_1000")` fewer returning players per 1,000 on day 7
+
+[Came back 7 days after installing:[]{.swatch .g30}gate 30, `{python} n("day7_rate_30")`%[]{.swatch .g40}gate 40, `{python} n("day7_rate_40")`%]{.sub}
+
+![](figures/slides/03_change.svg){.chart fig-alt="The day-7 change is minus 0.82 percentage points. Its range runs from minus 1.33 to minus 0.31, all below zero."}
+
+[Average over everyone who installed. Source: Cookie Cats A/B test, Kaggle.]{.src}
+
+## One warning sign: the two groups are `{python} n("gap")` players apart
+
+[We assume the plan was a 50/50 split.]{.sub}
+
+![](figures/slides/04_split.svg){.chart fig-alt="In a 50/50 split, chance alone usually keeps the gap within about 590 players. The gap here is 789, outside that range."}
+
+[The whole gap is among players with under 30 rounds, so it probably began before the gate.<br>A clue, not proof.]{.below}
+
+[Rounds are not levels. Source: Cookie Cats A/B test, Kaggle.]{.src}
+
+## Even in our harshest check, gate 40 fails our 0.5-point rule
+
+[Day-7 change in points, 95% intervals. Harshest check: `{python} n("gap")` gate‑30 players missing, none came back.]{.sub}
+
+![](figures/slides/05_rule.svg){.chart fig-alt="Real data: from minus 1.33 to minus 0.31. Harshest check: from minus 0.99 to plus 0.01. Both reach past our limit of minus 0.5."}
+
+[**Next:** keep gate 30, trace the uneven split, retest only for a business reason.]{.below}
+
+[Failing means not shown to be safe. Part of the drop may have been there before the gate. Source: Kaggle.]{.src}
+
+## Appendix: method, assumptions, limits, sources
+
+::::: {.appendix}
+:::: {}
+**Does gate 40 pass?**
+
+The results were already public when we chose this rule, so we show the decision at three limits.
+
+```{python}
+#| output: asis
+print(verdicts())
+```
+
+**Method**
+
+- Gate 40 passes if its 95% interval rules out a bigger loss than the limit
+- Harshest: add `{python} n("gap")` non-returners to gate 30. Mirror: remove `{python} n("gap")` from gate 40
+- With none returning, gate 40 passes at `{python} n("break_rule")` missing players
+::::
+
+:::: {}
+**Assumptions**
+
+- The plan was a 50/50 split
+- 0.5 points is our own illustrative limit
+- Under 30 rounds, a player had not met a gate
+
+**Limits**
+
+- About half of the drop may predate the gate: `{python} n("explore_before_gate_least")` to `{python} n("explore_before_gate_most")` of `{python} size("day7_change")` points, checked after seeing the data
+- Even if the gates were truly equal, gate 40 would pass only about `{python} n("chance_pass_if_equal")`% of the time
+- No levels, revenue, dates, country or device
+- Head counts can't fix groups that differ in type of player
+
+**Sources**
+
+[Kaggle](https://www.kaggle.com/datasets/mursideyarkin/mobile-games-ab-testing-cookie-cats), first released through a DataCamp project. [Microsoft](https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/) on uneven splits. Not affiliated with the studio.
+::::
+:::::

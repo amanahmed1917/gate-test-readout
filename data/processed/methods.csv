@@ -1,0 +1,7 @@
+scenario,method,low,high
+day7,z-test,-1.328155,-0.312104
+day7,bootstrap,-1.325467,-0.320681
+day7,bayesian,-1.328171,-0.312121
+harsh,z-test,-0.994271,0.013814
+harsh,bootstrap,-0.991448,0.008848
+harsh,bayesian,-0.994252,0.013832

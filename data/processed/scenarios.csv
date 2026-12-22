@@ -1,0 +1,4 @@
+scenario,players_30,returned_30,players_40,returned_40,change,low,high,p,clearly_worse,passes_0.25,passes_0.5,passes_1.0
+main result,44700,8502,45489,8279,-0.820130,-1.328155,-0.312104,0.001554,True,False,False,False
+harshest case,45489,8502,45489,8279,-0.490228,-0.994271,0.013814,0.056623,False,False,False,True
+mirror case,44700,8502,44700,8279,-0.498881,-1.010795,0.013033,0.056130,False,False,False,False

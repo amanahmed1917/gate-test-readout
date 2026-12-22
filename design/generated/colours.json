@@ -1,0 +1,13 @@
+{
+  "gate30": "#0f766e",
+  "gate40": "#858f9d",
+  "warning": "#b45309",
+  "text": "#1f2937",
+  "text_2": "#4b5563",
+  "background": "#f7f7f5",
+  "panel": "#ffffff",
+  "rule": "#dcdee1",
+  "line": "#a9b0bb",
+  "chance": "#dfe2e7",
+  "chance_core": "#c5cad3"
+}

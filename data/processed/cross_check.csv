@@ -1,0 +1,29 @@
+check,expected,from_raw_file,result
+"Players: total, gate 30, gate 40","90,189 / 44,700 / 45,489","90,189 / 44,700 / 45,489",PASS
+Split test against 50/50,"6.90, p = 0.0086","6.90, p = 0.0086",PASS
+Usual gap by chance (within about),590,590,PASS
+Day-1 retention,44.82% / 44.23%,44.82% / 44.23%,PASS
+"Day-1 change, interval, p","-0.59, -1.24 to +0.06, p = 0.074","-0.59, -1.24 to +0.06, p = 0.074",PASS
+Day-7 returners,"8,502 / 8,279","8,502 / 8,279",PASS
+Day-7 retention,19.02% / 18.20%,19.02% / 18.20%,PASS
+"Day-7 change, interval, p","-0.82, -1.33 to -0.31, p = 0.0016","-0.82, -1.33 to -0.31, p = 0.0016",PASS
+"Holm-adjusted p: day 7, day 1",0.0031 / 0.074,0.0031 / 0.074,PASS
+"Chance gate 30 is better, day 7",99.9%,99.9%,PASS
+Chance the loss exceeds 0.5 points,89%,89%,PASS
+"Harshest case: change, interval, p","-0.49, -0.99 to +0.01, p = 0.057","-0.49, -0.99 to +0.01, p = 0.057",PASS
+"Mirror case: change, interval, p","-0.50, -1.01 to +0.01, p = 0.056","-0.50, -1.01 to +0.01, p = 0.056",PASS
+Harshest case: 30 better / loss over 0.5,97% / 48%,97% / 48%,PASS
+"Verdicts 0.25 / 0.5 / 1.0, main",fail / fail / fail,fail / fail / fail,PASS
+"Verdicts 0.25 / 0.5 / 1.0, harshest",fail / fail / pass (-0.994),fail / fail / pass (-0.994),PASS
+"Verdicts 0.25 / 0.5 / 1.0, mirror",fail / fail / fail (-1.011),fail / fail / fail (-1.011),PASS
+Missing until 'clearly worse' fails,755,755,PASS
+Missing until gate 40 passes 0.5,"2,010","2,010",PASS
+"With 8 of 789 back, clearly worse again?",yes,yes,PASS
+Half-width if rates were equal,0.51,0.51,PASS
+Chance of passing 0.5 if truly equal,48%,48%,PASS
+Smallest detectable day-7 change,0.73,0.73,PASS
+Per group: detect 0.5 / pass if equal,"96,000 / 97,000","96,000 / 97,000",PASS
+Exploratory: mix / under 30 / 30 or more,-0.29 / -0.21 / -0.32,-0.29 / -0.21 / -0.32,PASS
+Exploratory: change under 30 rounds,"-0.33, -0.65 to -0.001","-0.33, -0.65 to -0.001",PASS
+Exploratory: change at 30 or more,"-0.87, -1.94 to +0.19","-0.87, -1.94 to +0.19",PASS
+Exploratory: change with the same mix,"-0.53, -0.97 to -0.09","-0.53, -0.97 to -0.09",PASS

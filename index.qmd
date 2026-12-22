@@ -1,0 +1,29 @@
+---
+title: "Keep the first gate at level 30"
+jupyter: python3
+---
+
+```{python}
+#| include: false
+from _numbers import *
+```
+
+::: {.landing}
+[In a mobile puzzle game, the group that met its first gate at level 40 came back less on day 7: about `{python} n("day7_per_1000")` fewer players per 1,000 installs. The test does not show that a later gate is safe.]{.lede}
+
+```{=html}
+<figure><figcaption>Change in the share who came back 7 days after installing, gate 40 minus gate 30, in percentage points. Line: the range of true changes that fit this data reasonably well (95% interval).</figcaption><picture><source media="screen and (max-width: 720px)" srcset="figures/phone/change.svg"><img src="figures/web/change.svg" alt="The day-7 change is minus 0.82 percentage points, with a range from minus 1.33 to minus 0.31, all below zero."></picture></figure>
+```
+
+[**The main doubt:** the two groups are `{python} n("gap")` players apart, a warning sign for a 50/50 split, and about half of the drop may have been there before the gate.]{.doubt}
+:::
+
+```{=html}
+<div class="doors">
+  <a class="main" href="tryit.html"><b>Try to break this result</b><span>Interactive page, 1 minute</span></a>
+  <a href="slides.html"><b>See the decision in five slides</b><span>Slides, 2 minutes</span></a>
+  <a href="memo.html"><b>Read the two-page memo</b><span>Memo, 4 minutes</span></a>
+</div>
+```
+
+[An independent readout of a public practice dataset, written as if for the product manager. Aman Ahmed, 23 December 2026. PDFs: [slides](slides.pdf), [memo](memo.pdf). Source: Cookie Cats A/B test, Kaggle.]{.source}
