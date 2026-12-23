@@ -1,0 +1,68 @@
+/* The memo, on screen and in print. Colours, fonts and sizes are variables from design/tokens.json. */
+#title-block-header { padding-top: var(--s5); }
+h1 { font-size: var(--size-display); line-height: 1.2; margin: 0; }
+h2 { font-size: var(--size-heading); line-height: 1.25; margin: 0; text-wrap: balance; }
+.memo p { margin: 0 0 var(--s2); } .landing p, .doors + p { margin: 0; } .memo p:has(> .meta), .memo p:has(> .lede) { margin: 0; } b, strong { font-weight: var(--w-strong); }
+.quarto-title-meta, .anchorjs-link { display: none; }
+.meta { font-size: var(--size-note); color: var(--text-2); margin: var(--s1) 0 var(--s3); display: block; }
+.lede { display: block; font: var(--w-strong) var(--size-heading)/1.35 var(--headline); margin: 0 0 var(--s3); }
+.spread { display: grid; grid-template-columns: minmax(0, 34em) minmax(0, 1fr); column-gap: var(--s4); align-items: start; }
+.spread .side { font-size: var(--size-note); line-height: 1.45; color: var(--text-2); }
+.memo .side p { margin: 0 0 var(--s1); } .side.ruled { border-top: 1px solid var(--line); padding-top: var(--s1); } .side strong { color: var(--text); }
+figure { margin: 0; } figure img { display: block; width: 100%; height: auto; }
+figcaption { font-size: var(--size-note); line-height: 1.45; color: var(--text-2); margin-bottom: var(--s1); }
+.memo .source { font-size: var(--size-small); color: var(--text-2); margin: var(--s1) 0 0; }
+.key-figure { display: block; font: var(--w-strong) var(--size-display)/1.1 var(--headline); color: var(--text); }
+
+@media screen and (max-width: 720px) {
+  #title-block-header { padding-top: var(--s4); }
+  .spread { grid-template-columns: minmax(0, 1fr); } .side figure { max-width: 320px; }
+}
+@page { size: A4; margin: 15mm 17mm 13mm; @bottom-right { content: counter(page); font-family: Inter; font-size: 7.5pt; } }
+@media print {
+  body { padding: 0; max-width: none; line-height: 1.5; } .site-nav, .skip, .site-footer { display: none; }
+  #title-block-header { padding-top: 0; } .meta, .lede { margin-bottom: 14px; }
+  .memo { max-width: none; } .memo > figure, .memo > .cell { margin-bottom: 12px; } h2 { margin: 0 0 5px; break-after: avoid; } .memo p { margin-bottom: 7px; }
+  .spread { grid-template-columns: 4.45in 2.3in; column-gap: 0; justify-content: space-between; margin-bottom: 9px; } h2:not(:first-child) { margin-top: 16px; } .side.ruled { margin-top: 4px; padding-top: 6px; }
+  figure, .spread { break-inside: avoid; } figcaption { margin-bottom: 5px; } p { orphans: 3; widows: 3; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* tables, page 2 and the appendix */
+table.grid { width: 100%; border-collapse: collapse; font-size: var(--size-note); margin: 0; font-feature-settings: "tnum", "lnum"; }
+.grid thead th, .grid th:first-child { font-feature-settings: "lnum"; }      /* words, so no fixed-width figures: they open gaps around a hyphen */
+.grid th, .grid td { text-align: right; font-weight: var(--w-regular); border-bottom: 1px solid var(--rule); padding: 0 0 0 var(--s1); vertical-align: bottom; }
+.grid th:first-child { text-align: left; padding-left: 0; } .grid thead th { color: var(--text-2); border-bottom-color: var(--line); } .grid .example > * { font-weight: var(--w-strong); }
+.side .grid { color: var(--text); }
+.memo ol { margin: 0; padding-left: 1.3em; } .memo li { margin-bottom: 4px; } .memo li p { margin: 0; }
+.columns-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: var(--size-note); }
+
+/* spacing on screens: a new section is always further away than the parts inside one */
+@media screen {
+  .memo { max-width: 960px; }
+  .memo h2 { margin: var(--s6) 0 var(--s2); }
+  .memo .spread { margin-bottom: 0; }
+  .memo > figure, .memo > .cell { margin: var(--s4) 0 0; }
+  .memo .text > p:last-child, .memo .side > p:last-child { margin-bottom: 0; }
+  .memo .side.ruled { margin-top: 6px; }
+  .columns-2 { column-gap: var(--s6); row-gap: 0; line-height: 1.55; }
+  .topic { border-top: 1px solid var(--line); padding: var(--s2) 0 var(--s5); display: flex; flex-direction: column; gap: var(--s2); }
+  .memo .topic > *, .memo .topic p, .memo .topic table.grid { margin: 0; }
+  .topic .grid th, .topic .grid td { padding-block: var(--s1); }
+  .columns-2 > :last-child > .topic:last-child { padding-bottom: 0; }          /* the footer brings its own space */
+}
+@media screen and (max-width: 720px) { .memo .side.ruled { margin-top: var(--s3); } }      /* on a phone the side note sits under its text */
+
+/* landing page */
+.landing figcaption { font-size: var(--size-small); } .landing .lede { max-width: 34em; margin: var(--s2) 0 0; } .landing figure { margin: var(--s4) 0; } .landing .about { display: block; max-width: var(--text-max); }
+.doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); margin: var(--s5) 0 var(--s3); }
+.doors a { display: block; background: var(--panel); border-top: 2px solid var(--line); padding: var(--s2) var(--s3); text-decoration: none; }
+.doors a:hover { background: var(--rule); } .doors a.main { background: var(--text); color: var(--background); border-color: var(--text); }
+.doors b { display: block; text-decoration: underline; text-underline-offset: 3px; } .doors span { font-size: var(--size-small); }
+@media screen and (max-width: 720px) { .doors, .columns-2 { grid-template-columns: minmax(0, 1fr); } .doors { gap: var(--s2); } .columns-2 { overflow-wrap: anywhere; } }
+@media print { .new-page { break-before: page; } .memo h2.new-page { margin-top: 0; } .spread:has(+ .new-page) { margin-bottom: 0; } .memo li { margin-bottom: 3px; }
+  .appendix h2 { margin-bottom: var(--s2); } .columns-2 { column-gap: var(--s4); line-height: 1.42; }                  /* page 3: the same logic as on screen, one step tighter */
+  .topic { border-top: 1px solid var(--line); padding: var(--s1) 0 var(--s2); display: flex; flex-direction: column; gap: var(--s1); break-inside: avoid; }
+  .memo .topic > *, .memo .topic p, .memo .topic table.grid { margin: 0; } .topic .grid th, .topic .grid td { padding-block: 4px; } .columns-2 .topic:last-child { padding-bottom: 0; } }
+.grid td, .grid thead th:not(:first-child) { white-space: nowrap; }          /* a number must never break across two lines */
+@media screen { .spread .side figure img { background: var(--panel); } }      /* white panel, as on the interactive page; paper is white already */

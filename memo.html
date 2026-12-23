@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-SG" xml:lang="en-SG"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Does a later gate bring players back?</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<link rel="preload" href="design/generated/web/source-serif-4.woff" as="font" type="font/woff" crossorigin="">
+<link rel="preload" href="design/generated/web/inter.woff" as="font" type="font/woff" crossorigin="">
+
+
+<link rel="stylesheet" href="design/generated/tokens.css">
+<link rel="stylesheet" href="site/site.css">
+<link rel="stylesheet" href="memo.css">
+</head>
+
+<body>
+
+<a class="skip" href="#content">Skip to content</a>
+<nav class="site-nav" aria-label="This project">
+  <a class="brand" href="index.html">Does a later gate bring players back?</a>
+  <span><a href="tryit.html">Explore the test</a> <a href="slides.html">Slides</a> <a href="memo.html">Memo</a></span>
+</nav>
+<span id="content"></span>
+<script>
+  for (const a of document.querySelectorAll(".site-nav a")) if (a.pathname === location.pathname) a.setAttribute("aria-current", "page");
+</script>
+
+<header id="title-block-header">
+<h1 class="title">Does a later gate bring players back?</h1>
+
+</header>
+
+
+<div class="memo">
+<p><span class="meta">Aman Ahmed · December 2026 · Data: Cookie Cats A/B test, Kaggle</span></p>
+<p><span class="lede">For a while the later gate looked like it was working. But fewer of its players came back on day 7, so I’d leave the gate at level 30.</span></p>
+<div class="spread">
+<div class="text">
+<p>In the puzzle game Cookie Cats, a gate makes you wait or pay before you can go on. This test moved the first one from level 30 to level 40 for about half of new players. The usual reading stops at one retention number. I’ve worked as a product analyst, so I care more about what a team should do with it than whether it’s statistically significant. I followed the players first, to see how far they got.</p>
+</div>
+<div class="side ruled">
+<p><strong>90,189 new players</strong></p>
+<p><span class="swatch g30"></span>44,700 met their first gate at level 30</p>
+<p><span class="swatch g40"></span>45,489 met it at level 40</p>
+</div>
+</div>
+<h2 id="more-players-got-past-the-30s-with-the-later-gate-but-the-lead-didnt-last">More players got past the 30s with the later gate, but the lead didn’t last</h2>
+<div class="spread">
+<div class="text">
+<p>I started with everyone who reached 20 rounds, since both groups should have seen the same game up to there. They were level at 30, then the gate‑40 group pulled ahead, which fits the gate doing its job, though rounds only stand in for levels. By 150 it’s too close to call. This is exploratory: I found it after looking at the data.</p>
+</div>
+<div class="side ruled">
+<p><span class="key-figure">51</span> rounds per player on average with either gate, so the test shows no rise in total play. This leaves out one player with nearly 50,000.</p>
+</div>
+</div>
+<figure>
+<figcaption>
+Gate 40’s lead per 100 players who reached 20 rounds. Pale band: 95% interval, true leads that fit this data reasonably well.
+</figcaption>
+<picture><source media="screen and (max-width: 720px)" srcset="figures/phone/02_far.svg"><img src="figures/memo/02_far.svg" alt="A curve of gate 40's lead by rounds played. Level at 30 rounds, 2.6 more players in every 100 at 50 rounds, 57.2 against 54.6, and too close to call at 150."></picture>
+</figure>
+<h2 id="yet-fewer-gate40-players-came-back-on-day-7">Yet fewer gate‑40 players came back on day 7</h2>
+<div class="spread">
+<div class="text">
+<p>You’d expect that lead to show up on day 7. It didn’t. For every 1,000 installs, about 8 fewer players came back with the later gate. The 95% interval, −1.33 to −0.31 points, is a loss from end to end.</p>
+</div>
+<div class="side ruled">
+<p><span class="key-figure">−0.82</span> percentage points, counting everyone who installed the game.</p>
+</div>
+</div>
+<figure>
+<figcaption>
+Players who came back on day 7, out of every 1,000. Source: Cookie Cats A/B test, Kaggle.
+</figcaption>
+<picture><source media="screen and (max-width: 720px)" srcset="figures/phone/03_missing.svg"><img src="figures/memo/03_missing.svg" alt="Out of every 1,000 players, 190 came back with the gate at level 30 and 182 with it at level 40: 8 fewer."></picture>
+</figure>
+<h2 id="id-keep-the-gate-at-level-30">I’d keep the gate at level 30</h2>
+<div class="spread">
+<div class="text">
+<p>The later gate has shown no lasting gain, and the loss could be as big as 1.33 points, which is more than I’d accept. The split bothers me too: the groups are 789 players apart, and about half of the day‑7 gap may have nothing to do with the gate.</p>
+</div>
+<div class="side ruled">
+<p><span class="key-figure">0.5 points</span> is the biggest day‑7 loss I’d accept. A team could set its own limit.</p>
+</div>
+</div>
+<h2 class="new-page" id="doubt">About half of that gap may have nothing to do with the gate</h2>
+<div class="spread">
+<div class="text">
+<p>More of the gate‑40 group stopped before 30 rounds, and those early leavers came back slightly less often. They probably stopped too soon to have met a gate, so I can’t pin that part on it. It comes to 0.37 to 0.50 of the 0.82 points, depending on where I draw the line.</p>
+<p>I went looking because the groups are so uneven. In a 50/50 split, which I assume was the plan, chance alone would usually keep them within 590 players. I made this check after seeing the data.</p>
+</div>
+<div class="side ruled">
+<p><span class="key-figure">789</span> more players in the gate‑40 group. The whole gap sits below 30 rounds.</p>
+</div>
+</div>
+<figure>
+<figcaption>
+The same 8 players per 1,000, sorted by what could explain them. Rounded from the points above.
+</figcaption>
+<picture><source media="screen and (max-width: 720px)" srcset="figures/phone/04_eight.svg"><img src="figures/memo/04_eight.svg" alt="Eight squares. About 4 may have nothing to do with the gate, a 5th depends where I draw the line, and the gate could explain the other 3."></picture>
+</figure>
+<h2 id="even-in-the-harshest-check-the-loss-could-be-bigger-than-id-accept">Even in the harshest check, the loss could be bigger than I’d accept</h2>
+<div class="spread">
+<div class="text">
+<p>I’d accept a day‑7 loss of up to 0.5 points, and I call that my safety line. For the harshest check, I added 789 players to the gate‑30 group and assumed none came back. Gate 40 is then no longer clearly worse, but it still misses that line.</p>
+<p>The line is strict. If the two gates were truly equal, gate 40 would clear it only about 48% of the time, so a miss means “not shown to be safe”. On its own it doesn’t show harm.</p>
+</div>
+<div class="side ruled">
+<p><span class="key-figure">2,010</span> missing players, none of them returning, before gate 40 clears my line. <a href="tryit.html#break">Try it yourself</a>.</p>
+</div>
+</div>
+<figure>
+<figcaption>
+Gate 40’s change on day 7, in percentage points, with 95% intervals. Source: Cookie Cats A/B test, Kaggle.
+</figcaption>
+<picture><source media="screen and (max-width: 720px)" srcset="figures/phone/05_rule.svg"><img src="figures/memo/05_rule.svg" alt="Real data: from minus 1.33 to minus 0.31. Harshest check, a what-if: from minus 0.99 to plus 0.01. Both reach past my safety line at minus 0.5."></picture>
+</figure>
+<h2 id="the-best-case-against-me-some-players-did-get-further">The best case against me: some players did get further</h2>
+<div class="spread">
+<div class="text">
+<p>More players got past the 30s with the later gate, and that lead shows up even when I count everyone who installed. A gate asks players to wait or pay, and this file says nothing about who paid. If getting more players past the 30s turned out to be worth money, I’d change my mind and run the test again.</p>
+</div>
+<div class="side ruled">
+<p><span class="key-figure">+0.67</span> points: the later gate’s lead in installs that reached 50 rounds (95% interval +0.10 to +1.25).</p>
+</div>
+</div>
+<h2 id="id-fix-the-split-before-testing-again">I’d fix the split before testing again</h2>
+<div class="spread">
+<div class="text">
+<p>Why decide at all, if the split looks wrong? Because keeping gate 30 changes nothing for players, and it can be revisited. Moving the gate is the step that needs evidence I trust.</p>
+<p>I’d ask for the assignment logs first. Until someone can explain the 789 players, another test could have the same problem. After that, if there’s still a reason to want the later gate, I’d track revenue too.</p>
+</div>
+<div class="side ruled">
+<p><span class="key-figure">Twice</span> as many players, about 97,000 per group, for two equal gates to clear my line 80% of the time.</p>
+</div>
+</div>
+<section id="appendix-method-limits-and-sources" class="appendix new-page">
+<h2>Appendix: method, limits and sources</h2>
+<div class="columns-2">
+<div>
+<div class="topic">
+<p><strong>How far players got.</strong> Exploratory. The start at 20 rounds is my choice, so here is the lead at 50 rounds from three starts:</p>
+<table class="grid">
+<thead>
+<tr>
+<th>
+Gate 40’s lead at 50 rounds, of players who reached
+</th>
+<th>
+Points
+</th>
+<th>
+95% interval
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+20 rounds
+</th>
+<td>
++2.59
+</td>
+<td>
++1.63 to +3.54
+</td>
+</tr>
+<tr>
+<th>
+25 rounds
+</th>
+<td>
++3.07
+</td>
+<td>
++2.08 to +4.05
+</td>
+</tr>
+<tr>
+<th>
+30 rounds
+</th>
+<td>
++3.23
+</td>
+<td>
++2.24 to +4.22
+</td>
+</tr>
+</tbody>
+</table>
+<p>The lead is clear from 39 to 103 rounds. One doubt: fewer gate‑40 installs reached 20 rounds in the first place (−0.92 points, −1.57 to −0.27), so the two groups may already have differed there.</p>
+</div>
+<div class="topic">
+<p><strong>The uneven split.</strong> Extra gate‑40 players, by rounds played:</p>
+<table class="grid">
+<thead>
+<tr>
+<th>
+Rounds played
+</th>
+<th>
+Extra gate-40 players
+</th>
+<th>
+% of the band
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+0 rounds
+</th>
+<td>
++120
+</td>
+<td>
++3.00
+</td>
+</tr>
+<tr>
+<th>
+1 to 9
+</th>
+<td>
++447
+</td>
+<td>
++1.48
+</td>
+</tr>
+<tr>
+<th>
+10 to 29
+</th>
+<td>
++265
+</td>
+<td>
++1.17
+</td>
+</tr>
+<tr>
+<th>
+30 or more
+</th>
+<td>
+−43
+</td>
+<td>
+−0.13
+</td>
+</tr>
+</tbody>
+</table>
+<p>The split test gives p = 0.0086. That raises an alarm at a cut-off of 0.01, but not at the more cautious 0.0005 that <a href="https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/">Microsoft describes</a>. The same article says not to trust a test with a confirmed mismatch until its cause is found. The mix of bands does not clearly differ in a single test (p = 0.09).</p>
+</div>
+<div class="topic">
+<p><strong>What may have nothing to do with the gate.</strong> Exploratory. Parts of the −0.82-point change:</p>
+<table class="grid">
+<thead>
+<tr>
+<th>
+Light means fewer rounds than
+</th>
+<th>
+20
+</th>
+<th>
+25
+</th>
+<th>
+30
+</th>
+<th>
+35
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+Different share of light players
+</th>
+<td>
+−0.31
+</td>
+<td>
+−0.34
+</td>
+<td>
+−0.29
+</td>
+<td>
+−0.25
+</td>
+</tr>
+<tr>
+<th>
+Light players came back less
+</th>
+<td>
+−0.06
+</td>
+<td>
+−0.10
+</td>
+<td>
+−0.21
+</td>
+<td>
+−0.20
+</td>
+</tr>
+<tr class="example">
+<th>
+<b>May have nothing to do with the gate</b> (sum of the two)
+</th>
+<td>
+−0.37
+</td>
+<td>
+−0.44
+</td>
+<td>
+−0.50
+</td>
+<td>
+−0.45
+</td>
+</tr>
+<tr>
+<th>
+Heavier players came back less
+</th>
+<td>
+−0.45
+</td>
+<td>
+−0.38
+</td>
+<td>
+−0.32
+</td>
+<td>
+−0.37
+</td>
+</tr>
+</tbody>
+</table>
+<p>This assumes light players never met a gate. At 35 rounds some may have. With the same mix of light and heavier players in both groups, the change is −0.53 (−0.97 to −0.09), which misses my line at 0.5 and clears it at 1.0.</p>
+</div>
+<div class="topic">
+<p><strong>A trap.</strong> Comparing day‑7 return only among players who played a lot is not a fair test, because rounds happen after the groups are set. A comparison of players who truly reached level 30 could be fair, but the file has rounds instead of levels.</p>
+</div>
+</div>
+<div>
+<div class="topic">
+<p><strong>My safety line at three settings.</strong> The results were already public when I set it, so I show more than one.</p>
+<table class="grid">
+<thead>
+<tr>
+<th>
+Biggest loss allowed, points
+</th>
+<th>
+0.25
+</th>
+<th>
+0.5
+</th>
+<th>
+1.0
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+Real data
+</th>
+<td>
+misses
+</td>
+<td>
+misses
+</td>
+<td>
+misses
+</td>
+</tr>
+<tr>
+<th>
+Harshest check
+</th>
+<td>
+misses
+</td>
+<td>
+misses
+</td>
+<td>
+just clears
+</td>
+</tr>
+<tr>
+<th>
+Mirror check
+</th>
+<td>
+misses
+</td>
+<td>
+misses
+</td>
+<td>
+just misses
+</td>
+</tr>
+</tbody>
+</table>
+<p>Mirror check: remove 789 players who did not come back from gate 40. With none returning, “clearly worse”, meaning the whole interval is below zero, stops holding at 755 missing players. If just 8 of the 789 had come back, it would hold again. This covers missing players only: no head count can repair groups that hold different types of player.</p>
+</div>
+<div class="topic">
+<p><strong>Two measures.</strong> Day 7 is primary, because I assume many players had not met a gate within a day. Day 1 is not clear.</p>
+<table class="grid">
+<thead>
+<tr>
+<th>
+</th>
+<th>
+Change
+</th>
+<th>
+95% interval
+</th>
+<th>
+p
+</th>
+<th>
+p, adjusted
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+Day 7
+</th>
+<td>
+−0.82
+</td>
+<td>
+−1.33 to −0.31
+</td>
+<td>
+0.0016
+</td>
+<td>
+0.0031
+</td>
+</tr>
+<tr>
+<th>
+Day 1
+</th>
+<td>
+−0.59
+</td>
+<td>
+−1.24 to +0.06
+</td>
+<td>
+0.074
+</td>
+<td>
+0.074
+</td>
+</tr>
+</tbody>
+</table>
+<p>Adjusted p-values use Holm’s method for two measures.</p>
+</div>
+<div class="topic">
+<p><strong>Three methods, one dataset.</strong> They agree because the sample is large and the data is the same, so this is one piece of evidence.</p>
+<table class="grid">
+<thead>
+<tr>
+<th>
+95% interval, day 7
+</th>
+<th>
+Real data
+</th>
+<th>
+Harshest check
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+z-test
+</th>
+<td>
+−1.33 to −0.31
+</td>
+<td>
+−0.99 to +0.01
+</td>
+</tr>
+<tr>
+<th>
+Bootstrap
+</th>
+<td>
+−1.33 to −0.32
+</td>
+<td>
+−0.99 to +0.01
+</td>
+</tr>
+<tr>
+<th>
+Bayesian
+</th>
+<td>
+−1.33 to −0.31
+</td>
+<td>
+−0.99 to +0.01
+</td>
+</tr>
+</tbody>
+</table>
+<p>If the groups are otherwise comparable, the chance that gate 30 is better is 99.9% (harshest check 97.2%), and that the loss exceeds 0.5 points 89% (48%).</p>
+</div>
+<div class="topic">
+<p><strong>Sample size</strong> (80% power). This test could reliably detect a day‑7 change of about 0.73 points. Detecting 0.5 points takes about 96,000 players per group.</p>
+</div>
+<div class="topic">
+<p><strong>Other checks.</strong> Without the player with nearly 50,000 rounds the change is still −0.82. Median rounds are 17 for gate 30 and 16 for gate 40. If 789 players had gone missing and 4% of them had come back, the usual rate for players with under 30 rounds, the change would be −0.56 (−1.06 to −0.06). The file has no level reached, revenue, dates, country or device.</p>
+</div>
+<div class="topic">
+<p><strong>Sources.</strong> <a href="https://www.kaggle.com/datasets/mursideyarkin/mobile-games-ab-testing-cookie-cats">Kaggle</a>, first released through a DataCamp project. I did not run this test and have no link to Tactile Entertainment, the studio that did.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+
+<footer class="site-footer">
+  <p>Data: Cookie Cats A/B test, <a href="https://www.kaggle.com/datasets/mursideyarkin/mobile-games-ab-testing-cookie-cats">Kaggle</a>, first released through a DataCamp project. By Aman Ahmed, who has no link to Tactile Entertainment, which ran the test. Fonts: Inter and Source Serif 4, SIL Open Font License 1.1.</p>
+</footer>
+
+
+
+
+</body></html>

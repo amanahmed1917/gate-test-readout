@@ -1,0 +1,51 @@
+[
+  {
+    "objectID": "slides.html#does-a-later-gate-bring-players-back",
+    "href": "slides.html#does-a-later-gate-bring-players-back",
+    "title": "Does a later gate bring players back?",
+    "section": "Does a later gate bring players back?",
+    "text": "Does a later gate bring players back?\nAt a gate, players wait or pay to go on. This test moved the first one from level 30 to level 40.\n\nNot in this test. More players kept going for a while, but fewer came back on day 7.\nAman Ahmed · December 2026 · Data: Cookie Cats A/B test, Kaggle"
+  },
+  {
+    "objectID": "slides.html#with-the-later-gate-more-players-kept-going-past-30-rounds.-by-150-rounds-the-lead-had-faded",
+    "href": "slides.html#with-the-later-gate-more-players-kept-going-past-30-rounds.-by-150-rounds-the-lead-had-faded",
+    "title": "Does a later gate bring players back?",
+    "section": "With the later gate, more players kept going past 30 rounds. By 150 rounds the lead had faded",
+    "text": "With the later gate, more players kept going past 30 rounds. By 150 rounds the lead had faded\nGate 40’s lead: extra players still going, out of every 100 who had reached 20 rounds\n\nPale band: true leads that fit this data (95% interval). Rounds are not levels. Source: Cookie Cats, Kaggle."
+  },
+  {
+    "objectID": "slides.html#yet-on-day-7-fewer-gate40-players-came-back-182-per-1000-against-190",
+    "href": "slides.html#yet-on-day-7-fewer-gate40-players-came-back-182-per-1000-against-190",
+    "title": "Does a later gate bring players back?",
+    "section": "Yet on day 7, fewer gate‑40 players came back: 182 per 1,000, against 190",
+    "text": "Yet on day 7, fewer gate‑40 players came back: 182 per 1,000, against 190\nEach square is one player in 1,000. Coloured squares came back 7 days after installing.\n\nCounts everyone who installed, even if they never reached a gate. Source: Cookie Cats, Kaggle."
+  },
+  {
+    "objectID": "slides.html#about-half-of-that-gap-may-have-nothing-to-do-with-the-gate",
+    "href": "slides.html#about-half-of-that-gap-may-have-nothing-to-do-with-the-gate",
+    "title": "Does a later gate bring players back?",
+    "section": "About half of that gap may have nothing to do with the gate",
+    "text": "About half of that gap may have nothing to do with the gate\nThe same 8 squares as the last slide, out of every 1,000 players\n\nThat part traces to players who stopped before 30 rounds, probably too early to meet a gate.\nI looked because the groups are 789 players apart. Chance usually keeps them within 590.\nRounds only stand in for levels, and I checked this after seeing the data. Source: Cookie Cats, Kaggle."
+  },
+  {
+    "objectID": "slides.html#even-in-the-harshest-check-the-loss-could-be-bigger-than-id-accept",
+    "href": "slides.html#even-in-the-harshest-check-the-loss-could-be-bigger-than-id-accept",
+    "title": "Does a later gate bring players back?",
+    "section": "Even in the harshest check, the loss could be bigger than I’d accept",
+    "text": "Even in the harshest check, the loss could be bigger than I’d accept\nWhat if the uneven groups mean 789 gate‑30 players went missing? I add them back and assume none returned.\n\nI’d accept a loss of up to 0.5 points on day 7. That’s my safety line, and it’s my own choice.\nGate 40’s day-7 change, in percentage points. Lines: 95% intervals. Source: Cookie Cats, Kaggle."
+  },
+  {
+    "objectID": "slides.html#keep-the-gate-at-level-30-and-fix-the-split-before-testing-again",
+    "href": "slides.html#keep-the-gate-at-level-30-and-fix-the-split-before-testing-again",
+    "title": "Does a later gate bring players back?",
+    "section": "Keep the gate at level 30, and fix the split before testing again",
+    "text": "Keep the gate at level 30, and fix the split before testing again\n\n\nThe case for keeping it\n8 fewer\nper 1,000 came back on day 7, and the true loss could be bigger than I’d accept. The early lead didn’t last.\n\n\nThe case against\n+2.6\nmore of every 100 who reached 20 rounds went on to 50. If that’s worth money, I’d test again.\n\n\nWhat I’d do next\nAsk for the assignment logs\nExplain the 789 first. Then, if there’s a reason to retest, track revenue with about twice as many players.\n\n\nThe file has no revenue data. Source: Cookie Cats A/B test, Kaggle."
+  },
+  {
+    "objectID": "slides.html#appendix-method-assumptions-limits-sources",
+    "href": "slides.html#appendix-method-assumptions-limits-sources",
+    "title": "Does a later gate bring players back?",
+    "section": "Appendix: method, assumptions, limits, sources",
+    "text": "Appendix: method, assumptions, limits, sources\n\n\nDoes gate 40 clear my safety line? The results were already public when I set it.\n\n\n\n\nBiggest loss allowed, points\n\n\n0.25\n\n\n0.5\n\n\n1.0\n\n\n\n\n\n\nReal data\n\n\nmisses\n\n\nmisses\n\n\nmisses\n\n\n\n\nHarshest check\n\n\nmisses\n\n\nmisses\n\n\njust clears\n\n\n\n\nMirror check\n\n\nmisses\n\n\nmisses\n\n\njust misses\n\n\n\n\nMethod\n\nGate 40 clears the line if its 95% interval rules out a bigger loss\nHarshest: add 789 non-returners to gate 30. Mirror: remove 789 from gate 40\nWith none returning, gate 40 clears it at 2,010 missing players\n\n\n\nAssumptions\n\nThe plan was a 50/50 split\nUnder 30 rounds, a player had not met a gate\n\nLimits\n\n0.37 to 0.50 of the 0.82 points may have nothing to do with the gate\nTwo equal gates would clear my line only about 48% of the time\nNo levels, revenue, dates, country or device\nI found the early lead, and checked players under 30 rounds, after seeing the data\nNo head count can fix groups that differ in type\n\nSources\nKaggle, first released through a DataCamp project. Microsoft on uneven splits."
+  }
+]
