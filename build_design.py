@@ -30,7 +30,7 @@ CHARS = [*range(0x20, 0x7F), *range(0xA0, 0x100), *range(0x2010, 0x2027), 0x2032
 
 
 def pruned(src):
-    """The original font with only the characters we use (cut first: much faster)."""
+    """The original font with only the characters in use (cut first: much faster)."""
     font = TTFont(ROOT / "fonts" / src)
     s = subset.Subsetter(subset.Options(layout_features=["kern", "liga", "tnum", "lnum", "calt", "ccmp", "locl", "mark"],
                                         name_IDs=["*"], notdef_outline=True))
@@ -93,6 +93,8 @@ css += [f"  --size-{k}: {v / 16}rem;" for k, v in T["web_px"].items()]
 css += [f"  --s{k}: {v}px;" for k, v in T["space_px"].items()]
 css += [f"  --{name(k[:-3])}: {v}px;" for k, v in T["layout"].items() if k.endswith("_px")]
 css += ["  --size-note: var(--size-small);"]
+lay = T["layout"]                                                # the amber stripes: the HDB project's recipe
+css += ["  --stripes: repeating-linear-gradient(-45deg, {s} 0 {a}px, {l} {a}px {b}px);".format(s=COLOUR["gate40"], l=COLOUR["gate40_line"], a=lay["stripe_px"] - lay["stripe_line_px"], b=lay["stripe_px"])]
 css += [f"  --text-max: {T['layout']['text_max_ch']}ch;", "}", f"@media (max-width: {phone}px) {{ :root {{"]
 css += [f"  --size-{k}: {v / 16}rem;" for k, v in T["web_px_phone"].items()] + ["} }"]
 css += ["@media print { :root { --background: #ffffff;"] + [f"  --size-{k}: {v}pt;" for k, v in T["print_pt"].items()] + ["} }"]   # the printed memo stays white

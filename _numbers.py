@@ -25,8 +25,10 @@ def rng(prefix):                                # "−1.33 to −0.31"
 
 
 def figure(file, sub, alt, source="Source: Cookie Cats A/B test, Kaggle."):
-    return (f'<figure><figcaption>{sub}</figcaption><img src="figures/memo/{file}" alt="{escape(alt)}">'
-            f'<p class="source">{escape(source)}</p></figure>')
+    """The memo's chart, with its own drawing for a phone."""
+    return (f'<figure><figcaption>{sub}</figcaption><picture><source media="screen and (max-width: 720px)" srcset="figures/phone/{file}">'
+            f'<img src="figures/memo/{file}" alt="{escape(alt)}"></picture>'
+            + (f'<p class="source">{escape(source)}</p>' if source else '') + '</figure>')
 
 
 def table(head, rows, bold=()):
@@ -36,15 +38,15 @@ def table(head, rows, bold=()):
     return f'<table class="grid"><thead><tr>{"".join(f"<th>{h}</th>" for h in head)}</tr></thead><tbody>{body}</tbody></table>'
 
 
-SCENARIOS = (("Real data", "day7"), ("Harshest case", "harsh"), ("Mirror case", "mirror"))
+SCENARIOS = (("Real data", "day7"), ("Harshest check", "harsh"), ("Mirror check", "mirror"))
 LIMITS = ("0.25", "0.5", "1.0")
 
 
 def verdicts():
-    """Does gate 40 pass, at three limits? Judged on unrounded numbers in analysis.py."""
-    word = {"pass": "just passes", "fail": "fails"}
-    cell = lambda key, m: "just fails" if (key, m) == ("mirror", "1.0") else word[V[f"{key}_verdict_{m}"]]
-    return table(("Limit, points", *LIMITS), [(label, *(cell(key, m) for m in LIMITS)) for label, key in SCENARIOS])
+    """Does gate 40 clear my safety line, at three settings? Judged on unrounded numbers in analysis.py."""
+    word = {"pass": "just clears", "fail": "misses"}
+    cell = lambda key, m: "just misses" if (key, m) == ("mirror", "1.0") else word[V[f"{key}_verdict_{m}"]]
+    return table(("Biggest loss allowed, points", *LIMITS), [(label, *(cell(key, m) for m in LIMITS)) for label, key in SCENARIOS])
 
 
 def before_gate():
@@ -52,7 +54,18 @@ def before_gate():
     line = lambda label, part: (label, *(n(f"explore_{c}_{part}") for c in cuts))
     return table(("Light means fewer rounds than", *map(str, cuts)),
                  [line("Different share of light players", "mix"), line("Light players came back less", "light"),
-                  line("<b>May predate the gate</b> (sum of the two)", "before_gate"), line("Heavier players came back less", "heavy")], bold=(2,))
+                  line("<b>May have nothing to do with the gate</b> (sum of the two)", "before_gate"), line("Heavier players came back less", "heavy")], bold=(2,))
+
+
+def bands():
+    names = (("0 rounds", "0"), ("1 to 9", "1_9"), ("10 to 29", "10_29"), ("30 or more", "30_up"))
+    return table(("Rounds played", "Extra gate-40 players", "% of the band"), [(label, n(f"band_{k}_gap"), n(f"band_{k}_gap_pct")) for label, k in names])
+
+
+def starts():
+    row = lambda label, k: (label, n(f"{k}_change"), rng(k))
+    return table(("Gate 40’s lead at 50 rounds, of players who reached", "Points", "95% interval"),
+                 [row("20 rounds", "far_50"), row("25 rounds", "far_50_from_25"), row("30 rounds", "far_50_from_30")])
 
 
 def measures():
@@ -62,9 +75,16 @@ def measures():
 
 def methods():
     row = lambda label, m: (label, rng(f"day7{m}"), rng(f"harsh{m}"))
-    return table(("95% interval, day 7", "Real data", "Harshest case"),
+    return table(("95% interval, day 7", "Real data", "Harshest check"),
                  [row("z-test", ""), row("Bootstrap", "_bootstrap"), row("Bayesian", "_bayesian")])
 
+
+# ---- how far players got ------------------------------------------------------------------------
+assert V["far_30_low"] < 0 < V["far_30_high"] and abs(V["far_30_change"]) < 0.05     # "level at 30 rounds"
+assert V["far_50_low"] > 0 and V["far_150_low"] < 0 < V["far_150_high"]              # "ahead at 50", "too close to call at 150"
+assert 30 < V["far_ahead_from"] < 50 < V["far_ahead_to"] < 150                       # "for a while"
+assert f"{V['far_50_40']:.1f}" == "57.2" and f"{V['far_50_30']:.1f}" == "54.6" and n("far_50_extra") == "+2.6"
+assert round(V["mean_rounds_30"]) == round(V["mean_rounds_40"])                      # "the same average"
 
 # ---- the wording every piece relies on ----------------------------------------------------------
 assert V["day7_clearly_worse"] == "clearly worse"
@@ -76,6 +96,9 @@ assert V["gap_below_30_rounds"] >= V["gap"] and V["band_30_up_gap"] <= 0     # "
 assert V["explore_share_light_40"] > V["explore_share_light_30"]             # "more light players"
 assert V["explore_change_light"] < 0                                         # "light players came back slightly less"
 assert 0.4 < V["explore_before_gate_least"] / 0.82 and V["explore_before_gate_most"] / 0.82 < 0.65   # "about half"
+assert (round(V["explore_before_gate_least"] * 10), round(V["explore_before_gate_most"] * 10)) == (4, 5)     # the 8 squares: 4, a 5th, and 3
+assert V["all_reached_20_high"] < 0 < V["all_reached_50_low"]                # fewer gate-40 installs reached 20 rounds, more reached 50
+assert 2 < V["n_pass_if_equal"] / V["players_30"] < 2.3                      # "about twice as many players"
 assert V["harsh_verdict_1.0"] == "pass" and V["mirror_verdict_1.0"] == "fail"  # "just passes", "just fails"
 assert abs(V["harsh_low"] + 1) < 0.02 and abs(V["mirror_low"] + 1) < 0.02
 assert V["break_clearly_worse"] < V["gap"] < V["break_rule"]

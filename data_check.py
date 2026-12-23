@@ -32,7 +32,7 @@ rounds = pd.to_numeric(df["sum_gamerounds"], errors="coerce")
 back = (df["retention_1"] == "True") | (df["retention_7"] == "True")
 
 checks = [
-    # name, what we found, did it pass
+    # name, what was found, did it pass
     ("Rows (one per player)", f"{len(df):,}", len(df) > 0),
     ("Duplicate userids", int(df["userid"].duplicated().sum()), not df["userid"].duplicated().any()),
     ("Missing values (blank or NA-style)", blank + nullish, blank + nullish == 0),

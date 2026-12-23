@@ -4,1021 +4,1518 @@
     "show": "90,189",
     "unit": "players",
     "hypothetical": false,
-    "code": "analysis.py:177"
+    "code": "analysis.py:178"
   },
   "players_30": {
     "value": 44700,
     "show": "44,700",
     "unit": "players",
     "hypothetical": false,
-    "code": "analysis.py:178"
+    "code": "analysis.py:179"
   },
   "players_40": {
     "value": 45489,
     "show": "45,489",
     "unit": "players",
     "hypothetical": false,
-    "code": "analysis.py:179"
+    "code": "analysis.py:180"
   },
   "gap": {
     "value": 789,
     "show": "789",
     "unit": "players",
     "hypothetical": false,
-    "code": "analysis.py:180"
+    "code": "analysis.py:181"
   },
   "median_rounds_30": {
     "value": 17.0,
     "show": "17",
     "unit": "rounds",
     "hypothetical": false,
-    "code": "analysis.py:181"
+    "code": "analysis.py:182"
   },
   "median_rounds_40": {
     "value": 16.0,
     "show": "16",
     "unit": "rounds",
     "hypothetical": false,
-    "code": "analysis.py:182"
+    "code": "analysis.py:183"
   },
   "day1_returned_30": {
     "value": 20034,
     "show": "20,034",
     "unit": "players",
     "hypothetical": false,
-    "code": "analysis.py:184"
+    "code": "analysis.py:185"
   },
   "day1_returned_40": {
     "value": 20119,
     "show": "20,119",
     "unit": "players",
     "hypothetical": false,
-    "code": "analysis.py:185"
+    "code": "analysis.py:186"
   },
   "day1_rate_30": {
     "value": 44.81879194630873,
     "show": "44.82",
     "unit": "%",
     "hypothetical": false,
-    "code": "analysis.py:186"
+    "code": "analysis.py:187"
   },
   "day1_rate_40": {
     "value": 44.22827496757458,
     "show": "44.23",
     "unit": "%",
     "hypothetical": false,
-    "code": "analysis.py:187"
+    "code": "analysis.py:188"
   },
   "day1_change": {
     "value": -0.5905169787341507,
     "show": "-0.59",
     "unit": "points",
     "hypothetical": false,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "day1_low": {
     "value": -1.2392439449445265,
     "show": "-1.24",
     "unit": "points",
     "hypothetical": false,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "day1_high": {
     "value": 0.05820998747622519,
     "show": "+0.06",
     "unit": "points",
     "hypothetical": false,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "day1_p": {
     "value": 0.07440965529691673,
     "show": "0.074",
     "unit": "p-value",
     "hypothetical": false,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "day1_clearly_worse": {
     "value": "not clearly worse",
     "show": "not clearly worse",
     "unit": "verdict",
     "hypothetical": false,
-    "code": "analysis.py:154"
+    "code": "analysis.py:155"
   },
   "day1_verdict_0.25": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": false,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "day1_verdict_0.5": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": false,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "day1_verdict_1.0": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": false,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "day7_returned_30": {
     "value": 8502,
     "show": "8,502",
     "unit": "players",
     "hypothetical": false,
-    "code": "analysis.py:184"
+    "code": "analysis.py:185"
   },
   "day7_returned_40": {
     "value": 8279,
     "show": "8,279",
     "unit": "players",
     "hypothetical": false,
-    "code": "analysis.py:185"
+    "code": "analysis.py:186"
   },
   "day7_rate_30": {
     "value": 19.02013422818792,
     "show": "19.02",
     "unit": "%",
     "hypothetical": false,
-    "code": "analysis.py:186"
+    "code": "analysis.py:187"
   },
   "day7_rate_40": {
     "value": 18.200004396667325,
     "show": "18.20",
     "unit": "%",
     "hypothetical": false,
-    "code": "analysis.py:187"
+    "code": "analysis.py:188"
   },
   "day7_change": {
     "value": -0.820129831520596,
     "show": "-0.82",
     "unit": "points",
     "hypothetical": false,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "day7_low": {
     "value": -1.3281552418885592,
     "show": "-1.33",
     "unit": "points",
     "hypothetical": false,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "day7_high": {
     "value": -0.3121044211526328,
     "show": "-0.31",
     "unit": "points",
     "hypothetical": false,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "day7_p": {
     "value": 0.001554249975614229,
     "show": "0.0016",
     "unit": "p-value",
     "hypothetical": false,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "day7_clearly_worse": {
     "value": "clearly worse",
     "show": "clearly worse",
     "unit": "verdict",
     "hypothetical": false,
-    "code": "analysis.py:154"
+    "code": "analysis.py:155"
   },
   "day7_verdict_0.25": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": false,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "day7_verdict_0.5": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": false,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "day7_verdict_1.0": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": false,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "day7_per_1000": {
     "value": 8.20129831520596,
     "show": "8",
     "unit": "fewer returning players per 1,000 installs",
     "hypothetical": false,
-    "code": "analysis.py:189"
+    "code": "analysis.py:190"
   },
   "day7_per_1000_30": {
     "value": 190.2013422818792,
     "show": "190",
     "unit": "returning players per 1,000 installs",
     "hypothetical": false,
-    "code": "analysis.py:190"
+    "code": "analysis.py:191"
   },
   "day7_per_1000_40": {
     "value": 182.00004396667325,
     "show": "182",
     "unit": "returning players per 1,000 installs",
     "hypothetical": false,
-    "code": "analysis.py:191"
+    "code": "analysis.py:192"
   },
   "day7_relative": {
     "value": -4.311903489646041,
     "show": "-4.3",
     "unit": "relative %",
     "hypothetical": false,
-    "code": "analysis.py:192"
+    "code": "analysis.py:193"
   },
   "day7_p_holm": {
     "value": 0.003108499951228458,
     "show": "0.0031",
     "unit": "p-value",
     "hypothetical": false,
-    "code": "analysis.py:197"
+    "code": "analysis.py:198"
   },
   "day1_p_holm": {
     "value": 0.07440965529691673,
     "show": "0.074",
     "unit": "p-value",
     "hypothetical": false,
-    "code": "analysis.py:198"
+    "code": "analysis.py:199"
   },
   "split_chi2": {
     "value": 6.9024049496058275,
     "show": "6.90",
     "unit": "chi-square",
     "hypothetical": false,
-    "code": "analysis.py:204"
+    "code": "analysis.py:205"
   },
   "split_p": {
     "value": 0.008607987810836243,
     "show": "0.0086",
     "unit": "p-value",
     "hypothetical": false,
-    "code": "analysis.py:205"
+    "code": "analysis.py:206"
   },
   "split_usual_gap": {
     "value": 588.6062602279919,
     "show": "589",
     "unit": "players (95% of 50/50 splits stay within this)",
     "hypothetical": false,
-    "code": "analysis.py:206"
+    "code": "analysis.py:207"
   },
   "band_0_gap": {
     "value": 120,
     "show": "+120",
     "unit": "players",
     "hypothetical": false,
-    "code": "analysis.py:222"
+    "code": "analysis.py:223"
   },
   "band_0_gap_pct": {
     "value": 3.0045067601402105,
     "show": "+3.00",
     "unit": "% of the band",
     "hypothetical": false,
-    "code": "analysis.py:223"
+    "code": "analysis.py:224"
   },
   "band_1_9_gap": {
     "value": 447,
     "show": "+447",
     "unit": "players",
     "hypothetical": false,
-    "code": "analysis.py:222"
+    "code": "analysis.py:223"
   },
   "band_1_9_gap_pct": {
     "value": 1.4780279734153359,
     "show": "+1.48",
     "unit": "% of the band",
     "hypothetical": false,
-    "code": "analysis.py:223"
+    "code": "analysis.py:224"
   },
   "band_10_29_gap": {
     "value": 265,
     "show": "+265",
     "unit": "players",
     "hypothetical": false,
-    "code": "analysis.py:222"
+    "code": "analysis.py:223"
   },
   "band_10_29_gap_pct": {
     "value": 1.168275801260856,
     "show": "+1.17",
     "unit": "% of the band",
     "hypothetical": false,
-    "code": "analysis.py:223"
+    "code": "analysis.py:224"
   },
   "band_30_up_gap": {
     "value": -43,
     "show": "-43",
     "unit": "players",
     "hypothetical": false,
-    "code": "analysis.py:222"
+    "code": "analysis.py:223"
   },
   "band_30_up_gap_pct": {
     "value": -0.12924945144128167,
     "show": "-0.13",
     "unit": "% of the band",
     "hypothetical": false,
-    "code": "analysis.py:223"
+    "code": "analysis.py:224"
   },
   "gap_pct": {
     "value": 0.8748295246648704,
     "show": "+0.87",
     "unit": "% of all players",
     "hypothetical": false,
-    "code": "analysis.py:224"
+    "code": "analysis.py:225"
   },
   "gap_below_30_rounds": {
     "value": 832,
     "show": "+832",
     "unit": "players",
     "hypothetical": false,
-    "code": "analysis.py:225"
+    "code": "analysis.py:226"
   },
   "mix_chi2": {
     "value": 6.461790879297135,
     "show": "6.46",
     "unit": "chi-square, 3 degrees of freedom",
     "hypothetical": false,
-    "code": "analysis.py:226"
+    "code": "analysis.py:227"
   },
   "mix_p": {
     "value": 0.09118161832424188,
     "show": "0.09",
     "unit": "p-value",
     "hypothetical": false,
-    "code": "analysis.py:227"
+    "code": "analysis.py:228"
   },
   "light_rate": {
     "value": 4.0917076598735065,
     "show": "4",
     "unit": "% of players with under 30 rounds, both groups pooled",
     "hypothetical": false,
-    "code": "analysis.py:242"
+    "code": "analysis.py:243"
   },
   "light_returners": {
     "value": 32,
     "show": "32",
     "unit": "of the 789, at the under-30-rounds return rate",
     "hypothetical": true,
-    "code": "analysis.py:243"
+    "code": "analysis.py:244"
   },
   "harsh_change": {
     "value": -0.4902284068675975,
     "show": "-0.49",
     "unit": "points",
     "hypothetical": true,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "harsh_low": {
     "value": -0.994270640312746,
     "show": "-0.99",
     "unit": "points",
     "hypothetical": true,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "harsh_high": {
     "value": 0.013813826577551036,
     "show": "+0.01",
     "unit": "points",
     "hypothetical": true,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "harsh_p": {
     "value": 0.05662283978025877,
     "show": "0.057",
     "unit": "p-value",
     "hypothetical": true,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "harsh_clearly_worse": {
     "value": "not clearly worse",
     "show": "not clearly worse",
     "unit": "verdict",
     "hypothetical": true,
-    "code": "analysis.py:154"
+    "code": "analysis.py:155"
   },
   "harsh_verdict_0.25": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": true,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "harsh_verdict_0.5": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": true,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "harsh_verdict_1.0": {
     "value": "pass",
     "show": "pass",
     "unit": "verdict",
     "hypothetical": true,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "mirror_change": {
     "value": -0.49888143176733735,
     "show": "-0.50",
     "unit": "points",
     "hypothetical": true,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "mirror_low": {
     "value": -1.0107954210090049,
     "show": "-1.01",
     "unit": "points",
     "hypothetical": true,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "mirror_high": {
     "value": 0.013032557474330075,
     "show": "+0.01",
     "unit": "points",
     "hypothetical": true,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "mirror_p": {
     "value": 0.05612970008528324,
     "show": "0.056",
     "unit": "p-value",
     "hypothetical": true,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "mirror_clearly_worse": {
     "value": "not clearly worse",
     "show": "not clearly worse",
     "unit": "verdict",
     "hypothetical": true,
-    "code": "analysis.py:154"
+    "code": "analysis.py:155"
   },
   "mirror_verdict_0.25": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": true,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "mirror_verdict_0.5": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": true,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "mirror_verdict_1.0": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": true,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "usual_change": {
     "value": -0.8199784563301016,
     "show": "-0.82",
     "unit": "points",
     "hypothetical": true,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "usual_low": {
     "value": -1.3257384208696363,
     "show": "-1.33",
     "unit": "points",
     "hypothetical": true,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "usual_high": {
     "value": -0.3142184917905667,
     "show": "-0.31",
     "unit": "points",
     "hypothetical": true,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "usual_p": {
     "value": 0.0014856408441531483,
     "show": "0.0015",
     "unit": "p-value",
     "hypothetical": true,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "usual_clearly_worse": {
     "value": "clearly worse",
     "show": "clearly worse",
     "unit": "verdict",
     "hypothetical": true,
-    "code": "analysis.py:154"
+    "code": "analysis.py:155"
   },
   "usual_verdict_0.25": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": true,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "usual_verdict_0.5": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": true,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "usual_verdict_1.0": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": true,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "light_change": {
     "value": -0.5605750840862633,
     "show": "-0.56",
     "unit": "points",
     "hypothetical": true,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "light_low": {
     "value": -1.0649857852293572,
     "show": "-1.06",
     "unit": "points",
     "hypothetical": true,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "light_high": {
     "value": -0.05616438294316961,
     "show": "-0.06",
     "unit": "points",
     "hypothetical": true,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "light_p": {
     "value": 0.029395437913518275,
     "show": "0.029",
     "unit": "p-value",
     "hypothetical": true,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "light_clearly_worse": {
     "value": "clearly worse",
     "show": "clearly worse",
     "unit": "verdict",
     "hypothetical": true,
-    "code": "analysis.py:154"
+    "code": "analysis.py:155"
   },
   "light_verdict_0.25": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": true,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "light_verdict_0.5": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": true,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "light_verdict_1.0": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": true,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "usual_returners": {
     "value": 150,
     "show": "150",
     "unit": "of the 789, at the usual return rate",
     "hypothetical": true,
-    "code": "analysis.py:246"
+    "code": "analysis.py:247"
   },
   "returners_restoring_clearly_worse": {
     "value": 7,
     "show": "7",
     "unit": "of the 789",
     "hypothetical": true,
-    "code": "analysis.py:247"
+    "code": "analysis.py:248"
   },
   "break_clearly_worse": {
     "value": 755,
     "show": "755",
     "unit": "missing players, none returned",
     "hypothetical": true,
-    "code": "analysis.py:249"
+    "code": "analysis.py:250"
   },
   "break_rule": {
     "value": 2010,
     "show": "2,010",
     "unit": "missing players, none returned",
     "hypothetical": true,
-    "code": "analysis.py:251"
+    "code": "analysis.py:252"
   },
   "break_rule_vs_gap": {
     "value": 2.547528517110266,
     "show": "2.5",
-    "unit": "times the gap we saw",
+    "unit": "times the gap I saw",
     "hypothetical": true,
-    "code": "analysis.py:253"
+    "code": "analysis.py:254"
   },
   "gap_plus_chance": {
     "value": 1377.606260227992,
     "show": "1,378",
     "unit": "missing players",
     "hypothetical": true,
-    "code": "analysis.py:255"
+    "code": "analysis.py:256"
   },
   "half_width_if_equal": {
     "value": 0.5122868823258468,
     "show": "0.51",
     "unit": "points",
     "hypothetical": true,
-    "code": "analysis.py:269"
+    "code": "analysis.py:270"
   },
   "chance_pass_if_equal": {
     "value": 48.1253219550703,
     "show": "48",
     "unit": "%",
     "hypothetical": true,
-    "code": "analysis.py:270"
+    "code": "analysis.py:271"
   },
   "smallest_detectable": {
     "value": 0.73226618870452,
     "show": "0.73",
     "unit": "points",
     "hypothetical": false,
-    "code": "analysis.py:271"
+    "code": "analysis.py:272"
   },
   "n_detect_half_point": {
     "value": 95734,
     "show": "95,734",
     "unit": "players per group",
     "hypothetical": false,
-    "code": "analysis.py:273"
+    "code": "analysis.py:274"
   },
   "n_pass_if_equal": {
     "value": 96714,
     "show": "96,714",
     "unit": "players per group",
     "hypothetical": false,
-    "code": "analysis.py:275"
+    "code": "analysis.py:276"
   },
   "day7_chance_30_better": {
     "value": 99.92226613354254,
     "show": "99.9",
     "unit": "%",
     "hypothetical": false,
-    "code": "analysis.py:285"
+    "code": "analysis.py:286"
   },
   "day7_chance_loss_over_half": {
     "value": 89.15939504024175,
     "show": "89",
     "unit": "%",
     "hypothetical": false,
-    "code": "analysis.py:286"
+    "code": "analysis.py:287"
   },
   "day7_bootstrap_low": {
     "value": -1.3254672196729913,
     "show": "-1.33",
     "unit": "points",
     "hypothetical": false,
-    "code": "analysis.py:290"
+    "code": "analysis.py:291"
   },
   "day7_bootstrap_high": {
     "value": -0.32068089770504415,
     "show": "-0.32",
     "unit": "points",
     "hypothetical": false,
-    "code": "analysis.py:291"
+    "code": "analysis.py:292"
   },
   "day7_bayesian_low": {
     "value": -1.3281711160118608,
     "show": "-1.33",
     "unit": "points",
     "hypothetical": false,
-    "code": "analysis.py:290"
+    "code": "analysis.py:291"
   },
   "day7_bayesian_high": {
     "value": -0.3121210070438969,
     "show": "-0.31",
     "unit": "points",
     "hypothetical": false,
-    "code": "analysis.py:291"
+    "code": "analysis.py:292"
   },
   "harsh_chance_30_better": {
     "value": 97.16865104212584,
     "show": "97.2",
     "unit": "%",
     "hypothetical": true,
-    "code": "analysis.py:285"
+    "code": "analysis.py:286"
   },
   "harsh_chance_loss_over_half": {
     "value": 48.48096576912264,
     "show": "48",
     "unit": "%",
     "hypothetical": true,
-    "code": "analysis.py:286"
+    "code": "analysis.py:287"
   },
   "harsh_bootstrap_low": {
     "value": -0.9914484820506054,
     "show": "-0.99",
     "unit": "points",
     "hypothetical": true,
-    "code": "analysis.py:290"
+    "code": "analysis.py:291"
   },
   "harsh_bootstrap_high": {
     "value": 0.00884829299391123,
     "show": "+0.01",
     "unit": "points",
     "hypothetical": true,
-    "code": "analysis.py:291"
+    "code": "analysis.py:292"
   },
   "harsh_bayesian_low": {
     "value": -0.9942523610370835,
     "show": "-0.99",
     "unit": "points",
     "hypothetical": true,
-    "code": "analysis.py:290"
+    "code": "analysis.py:291"
   },
   "harsh_bayesian_high": {
     "value": 0.01383204322027392,
     "show": "+0.01",
     "unit": "points",
     "hypothetical": true,
-    "code": "analysis.py:291"
+    "code": "analysis.py:292"
   },
   "most_rounds": {
     "value": 49854,
     "show": "49,854",
     "unit": "rounds by one player",
     "hypothetical": false,
-    "code": "analysis.py:298"
+    "code": "analysis.py:299"
   },
   "no_extreme_change": {
     "value": -0.8183181608842993,
     "show": "-0.82",
     "unit": "points",
     "hypothetical": false,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "no_extreme_low": {
     "value": -1.3263369909537528,
     "show": "-1.33",
     "unit": "points",
     "hypothetical": false,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "no_extreme_high": {
     "value": -0.31029933081484595,
     "show": "-0.31",
     "unit": "points",
     "hypothetical": false,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "no_extreme_p": {
     "value": 0.0015917731773992718,
     "show": "0.0016",
     "unit": "p-value",
     "hypothetical": false,
-    "code": "analysis.py:153"
+    "code": "analysis.py:154"
   },
   "no_extreme_clearly_worse": {
     "value": "clearly worse",
     "show": "clearly worse",
     "unit": "verdict",
     "hypothetical": false,
-    "code": "analysis.py:154"
+    "code": "analysis.py:155"
   },
   "no_extreme_verdict_0.25": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": false,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "no_extreme_verdict_0.5": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": false,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "no_extreme_verdict_1.0": {
     "value": "fail",
     "show": "fail",
     "unit": "verdict",
     "hypothetical": false,
-    "code": "analysis.py:157"
+    "code": "analysis.py:158"
   },
   "explore_20_mix": {
     "value": -0.31242212088108523,
     "show": "-0.31",
     "unit": "points of the day-7 change (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:337"
+    "code": "analysis.py:338"
   },
   "explore_20_light": {
     "value": -0.06246016101277113,
     "show": "-0.06",
     "unit": "points of the day-7 change (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:337"
+    "code": "analysis.py:338"
   },
   "explore_20_heavy": {
     "value": -0.44524754962673957,
     "show": "-0.45",
     "unit": "points of the day-7 change (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:337"
+    "code": "analysis.py:338"
   },
   "explore_20_before_gate": {
     "value": -0.37488228189385636,
     "show": "-0.37",
     "unit": "points (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:338"
+    "code": "analysis.py:339"
   },
   "explore_25_mix": {
     "value": -0.3364420520136553,
     "show": "-0.34",
     "unit": "points of the day-7 change (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:337"
+    "code": "analysis.py:338"
   },
   "explore_25_light": {
     "value": -0.09869729214006104,
     "show": "-0.10",
     "unit": "points of the day-7 change (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:337"
+    "code": "analysis.py:338"
   },
   "explore_25_heavy": {
     "value": -0.3849904873668766,
     "show": "-0.38",
     "unit": "points of the day-7 change (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:337"
+    "code": "analysis.py:338"
   },
   "explore_25_before_gate": {
     "value": -0.43513934415371636,
     "show": "-0.44",
     "unit": "points (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:338"
+    "code": "analysis.py:339"
   },
   "explore_30_mix": {
     "value": -0.2914800162993247,
     "show": "-0.29",
     "unit": "points of the day-7 change (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:337"
+    "code": "analysis.py:338"
   },
   "explore_30_light": {
     "value": -0.2063624453730614,
     "show": "-0.21",
     "unit": "points of the day-7 change (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:337"
+    "code": "analysis.py:338"
   },
   "explore_30_heavy": {
     "value": -0.32228736984820433,
     "show": "-0.32",
     "unit": "points of the day-7 change (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:337"
+    "code": "analysis.py:338"
   },
   "explore_30_before_gate": {
     "value": -0.4978424616723861,
     "show": "-0.50",
     "unit": "points (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:338"
+    "code": "analysis.py:339"
   },
   "explore_share_light_30": {
     "value": 62.738255033557046,
     "show": "62.7",
     "unit": "% of gate 30 (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:341"
+    "code": "analysis.py:342"
   },
   "explore_share_light_40": {
     "value": 63.479082855195756,
     "show": "63.5",
     "unit": "% of gate 40 (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:342"
+    "code": "analysis.py:343"
   },
   "explore_change_light": {
     "value": -0.32699540146370065,
     "show": "-0.33",
     "unit": "points (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:344"
+    "code": "analysis.py:345"
   },
   "explore_change_light_low": {
     "value": -0.6526823347794198,
     "show": "-0.65",
     "unit": "points (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:345"
+    "code": "analysis.py:346"
   },
   "explore_change_light_high": {
     "value": -0.0013084681479814675,
     "show": "-0.001",
     "unit": "points (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:346"
+    "code": "analysis.py:347"
   },
   "explore_change_heavy": {
     "value": -0.8736127448539861,
     "show": "-0.87",
     "unit": "points (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:344"
+    "code": "analysis.py:345"
   },
   "explore_change_heavy_low": {
     "value": -1.9388340025016424,
     "show": "-1.94",
     "unit": "points (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:345"
+    "code": "analysis.py:346"
   },
   "explore_change_heavy_high": {
     "value": 0.1916085127936702,
     "show": "+0.19",
     "unit": "points (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:346"
+    "code": "analysis.py:347"
   },
   "explore_same_mix": {
     "value": -0.5286321021395193,
     "show": "-0.53",
     "unit": "points (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:348"
+    "code": "analysis.py:349"
   },
   "explore_same_mix_low": {
     "value": -0.9720859794761854,
     "show": "-0.97",
     "unit": "points (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:348"
+    "code": "analysis.py:349"
   },
   "explore_same_mix_high": {
     "value": -0.08517822480285314,
     "show": "-0.09",
     "unit": "points (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:348"
+    "code": "analysis.py:349"
   },
   "explore_35_mix": {
     "value": -0.25484181243001663,
     "show": "-0.25",
     "unit": "points of the day-7 change (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:337"
+    "code": "analysis.py:338"
   },
   "explore_35_light": {
     "value": -0.19738174781203582,
     "show": "-0.20",
     "unit": "points of the day-7 change (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:337"
+    "code": "analysis.py:338"
   },
   "explore_35_heavy": {
     "value": -0.36790627127854086,
     "show": "-0.37",
     "unit": "points of the day-7 change (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:337"
+    "code": "analysis.py:338"
   },
   "explore_35_before_gate": {
     "value": -0.45222356024205246,
     "show": "-0.45",
     "unit": "points (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:338"
+    "code": "analysis.py:339"
   },
   "explore_before_gate_least": {
     "value": 0.37488228189385636,
     "show": "0.37",
     "unit": "points of the drop, lowest of four cut-offs (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:351"
+    "code": "analysis.py:352"
   },
   "explore_before_gate_most": {
     "value": 0.4978424616723861,
     "show": "0.50",
     "unit": "points of the drop, highest of four cut-offs (exploratory)",
     "hypothetical": false,
-    "code": "analysis.py:352"
+    "code": "analysis.py:353"
+  },
+  "far_start_30": {
+    "value": 20736,
+    "show": "20,736",
+    "unit": "players who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:378"
+  },
+  "far_start_40": {
+    "value": 20684,
+    "show": "20,684",
+    "unit": "players who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:379"
+  },
+  "far_30_30": {
+    "value": 80.32407407407408,
+    "show": "80.32",
+    "unit": "% of those who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:382"
+  },
+  "far_30_40": {
+    "value": 80.31812028621157,
+    "show": "80.32",
+    "unit": "% of those who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:383"
+  },
+  "far_30_per_100_30": {
+    "value": 80.32407407407408,
+    "show": "80",
+    "unit": "of every 100 who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:384"
+  },
+  "far_30_per_100_40": {
+    "value": 80.31812028621157,
+    "show": "80",
+    "unit": "of every 100 who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:385"
+  },
+  "far_30_change": {
+    "value": -0.00595378786250933,
+    "show": "-0.01",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_30_low": {
+    "value": -0.7717067196504552,
+    "show": "-0.77",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_30_high": {
+    "value": 0.7597991439254366,
+    "show": "+0.76",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_40_30": {
+    "value": 65.42245370370371,
+    "show": "65.42",
+    "unit": "% of those who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:382"
+  },
+  "far_40_40": {
+    "value": 66.84877199767936,
+    "show": "66.85",
+    "unit": "% of those who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:383"
+  },
+  "far_40_per_100_30": {
+    "value": 65.42245370370371,
+    "show": "65",
+    "unit": "of every 100 who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:384"
+  },
+  "far_40_per_100_40": {
+    "value": 66.84877199767936,
+    "show": "67",
+    "unit": "of every 100 who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:385"
+  },
+  "far_40_change": {
+    "value": 1.4263182939756547,
+    "show": "+1.43",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_40_low": {
+    "value": 0.514915062909528,
+    "show": "+0.51",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_40_high": {
+    "value": 2.3377215250417813,
+    "show": "+2.34",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_50_30": {
+    "value": 54.63445216049383,
+    "show": "54.63",
+    "unit": "% of those who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:382"
+  },
+  "far_50_40": {
+    "value": 57.22297427963643,
+    "show": "57.22",
+    "unit": "% of those who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:383"
+  },
+  "far_50_per_100_30": {
+    "value": 54.63445216049383,
+    "show": "55",
+    "unit": "of every 100 who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:384"
+  },
+  "far_50_per_100_40": {
+    "value": 57.22297427963643,
+    "show": "57",
+    "unit": "of every 100 who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:385"
+  },
+  "far_50_change": {
+    "value": 2.5885221191426027,
+    "show": "+2.59",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_50_low": {
+    "value": 1.6326069815447233,
+    "show": "+1.63",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_50_high": {
+    "value": 3.544437256740482,
+    "show": "+3.54",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_75_30": {
+    "value": 38.835841049382715,
+    "show": "38.84",
+    "unit": "% of those who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:382"
+  },
+  "far_75_40": {
+    "value": 40.519241926126476,
+    "show": "40.52",
+    "unit": "% of those who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:383"
+  },
+  "far_75_per_100_30": {
+    "value": 38.835841049382715,
+    "show": "39",
+    "unit": "of every 100 who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:384"
+  },
+  "far_75_per_100_40": {
+    "value": 40.519241926126476,
+    "show": "41",
+    "unit": "of every 100 who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:385"
+  },
+  "far_75_change": {
+    "value": 1.683400876743761,
+    "show": "+1.68",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_75_low": {
+    "value": 0.7412445467609056,
+    "show": "+0.74",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_75_high": {
+    "value": 2.6255572067266164,
+    "show": "+2.63",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_100_30": {
+    "value": 29.74537037037037,
+    "show": "29.75",
+    "unit": "% of those who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:382"
+  },
+  "far_100_40": {
+    "value": 30.690388706246374,
+    "show": "30.69",
+    "unit": "% of those who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:383"
+  },
+  "far_100_per_100_30": {
+    "value": 29.74537037037037,
+    "show": "30",
+    "unit": "of every 100 who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:384"
+  },
+  "far_100_per_100_40": {
+    "value": 30.690388706246374,
+    "show": "31",
+    "unit": "of every 100 who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:385"
+  },
+  "far_100_change": {
+    "value": 0.9450183358760036,
+    "show": "+0.95",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_100_low": {
+    "value": 0.060601747058344535,
+    "show": "+0.06",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_100_high": {
+    "value": 1.8294349246936625,
+    "show": "+1.83",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_150_30": {
+    "value": 18.92361111111111,
+    "show": "18.92",
+    "unit": "% of those who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:382"
+  },
+  "far_150_40": {
+    "value": 19.14523303036163,
+    "show": "19.15",
+    "unit": "% of those who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:383"
+  },
+  "far_150_per_100_30": {
+    "value": 18.92361111111111,
+    "show": "19",
+    "unit": "of every 100 who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:384"
+  },
+  "far_150_per_100_40": {
+    "value": 19.14523303036163,
+    "show": "19",
+    "unit": "of every 100 who reached 20 rounds (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:385"
+  },
+  "far_150_change": {
+    "value": 0.22162191925052,
+    "show": "+0.22",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_150_low": {
+    "value": -0.5345019066474467,
+    "show": "-0.53",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_150_high": {
+    "value": 0.9777457451484867,
+    "show": "+0.98",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:387"
+  },
+  "far_50_extra": {
+    "value": 2.5885221191426027,
+    "show": "+2.6",
+    "unit": "extra players per 100 (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:388"
+  },
+  "far_peak_rounds": {
+    "value": 51,
+    "show": "51",
+    "unit": "rounds, where the lead is largest (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:390"
+  },
+  "far_peak_change": {
+    "value": 2.745725807029231,
+    "show": "+2.75",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:391"
+  },
+  "far_ahead_from": {
+    "value": 39,
+    "show": "39",
+    "unit": "rounds, first point where the lead is clear (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:393"
+  },
+  "far_ahead_to": {
+    "value": 103,
+    "show": "103",
+    "unit": "rounds, last point where the lead is clear (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:394"
+  },
+  "far_50_from_25_change": {
+    "value": 3.0681238770814687,
+    "show": "+3.07",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:398"
+  },
+  "far_50_from_25_low": {
+    "value": 2.0816056456128087,
+    "show": "+2.08",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:398"
+  },
+  "far_50_from_25_high": {
+    "value": 4.054642108550129,
+    "show": "+4.05",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:398"
+  },
+  "far_50_from_30_change": {
+    "value": 3.2278790009305567,
+    "show": "+3.23",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:398"
+  },
+  "far_50_from_30_low": {
+    "value": 2.2402424161822094,
+    "show": "+2.24",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:398"
+  },
+  "far_50_from_30_high": {
+    "value": 4.215515585678904,
+    "show": "+4.22",
+    "unit": "points (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:398"
+  },
+  "far_50_low_all_points": {
+    "value": 0.8155653432876833,
+    "show": "+0.82",
+    "unit": "points, allowing for all 180 comparisons (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:401"
+  },
+  "far_50_high_all_points": {
+    "value": 4.361478894997522,
+    "show": "+4.36",
+    "unit": "points, allowing for all 180 comparisons (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:402"
+  },
+  "all_reached_20_change": {
+    "value": -0.918928257749748,
+    "show": "-0.92",
+    "unit": "points, of all installs (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:408"
+  },
+  "all_reached_20_low": {
+    "value": -1.5694002257598076,
+    "show": "-1.57",
+    "unit": "points, of all installs (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:408"
+  },
+  "all_reached_20_high": {
+    "value": -0.26845628973968827,
+    "show": "-0.27",
+    "unit": "points, of all installs (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:408"
+  },
+  "all_reached_50_change": {
+    "value": 0.6749582205949629,
+    "show": "+0.67",
+    "unit": "points, of all installs (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:408"
+  },
+  "all_reached_50_low": {
+    "value": 0.10472824738091024,
+    "show": "+0.10",
+    "unit": "points, of all installs (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:408"
+  },
+  "all_reached_50_high": {
+    "value": 1.2451881938090157,
+    "show": "+1.25",
+    "unit": "points, of all installs (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:408"
+  },
+  "all_reached_150_change": {
+    "value": -0.07312218412269011,
+    "show": "-0.07",
+    "unit": "points, of all installs (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:408"
+  },
+  "all_reached_150_low": {
+    "value": -0.44181508047737117,
+    "show": "-0.44",
+    "unit": "points, of all installs (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:408"
+  },
+  "all_reached_150_high": {
+    "value": 0.29557071223199094,
+    "show": "+0.30",
+    "unit": "points, of all installs (exploratory)",
+    "hypothetical": false,
+    "code": "analysis.py:408"
+  },
+  "mean_rounds_30": {
+    "value": 51.342110561757536,
+    "show": "51.34",
+    "unit": "rounds per player, without the one extreme player",
+    "hypothetical": false,
+    "code": "analysis.py:413"
+  },
+  "mean_rounds_40": {
+    "value": 51.29877552814966,
+    "show": "51.30",
+    "unit": "rounds per player, without the one extreme player",
+    "hypothetical": false,
+    "code": "analysis.py:414"
+  },
+  "mean_rounds_change": {
+    "value": -0.04333503360787461,
+    "show": "-0.04",
+    "unit": "rounds",
+    "hypothetical": false,
+    "code": "analysis.py:416"
+  },
+  "mean_rounds_low": {
+    "value": -1.3835495141689016,
+    "show": "-1.38",
+    "unit": "rounds",
+    "hypothetical": false,
+    "code": "analysis.py:416"
+  },
+  "mean_rounds_high": {
+    "value": 1.2968794469531524,
+    "show": "+1.30",
+    "unit": "rounds",
+    "hypothetical": false,
+    "code": "analysis.py:416"
   }
 }

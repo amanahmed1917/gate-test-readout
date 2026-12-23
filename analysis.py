@@ -9,11 +9,12 @@ Writes: data/processed/group_counts.csv      the four counts behind everything, 
         data/processed/scenarios.csv         change, interval, p-value and verdicts, by scenario
         data/processed/methods.csv           three methods side by side (appendix)
         data/processed/before_gate.csv       EXPLORATORY: the day-7 change in three parts, by cut-off
-        data/processed/cross_check.csv       our figures against the ones worked out beforehand
+        data/processed/reached.csv           EXPLORATORY: share of each group that reached k rounds, k = 20 to 200
+        data/processed/cross_check.csv       these figures against the ones worked out beforehand
         data/processed/key_numbers.json      every number the text may quote, with its code line
         No userid and no player-level row is ever written.
 
-Question: should the first gate move from level 30 to level 40, and how far can we trust the test?
+Question: should the first gate move from level 30 to level 40, and how far can the test be trusted?
 
 The change is always gate 40 minus gate 30, in percentage points. Negative = gate 40 did worse.
 It is an average over everyone who installed, including players who never reached a gate.
@@ -42,7 +43,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 # ----------------------------------------------------------------------------
 # 1. Settings and assumptions
 # ----------------------------------------------------------------------------
-LIMIT = 0.5                      # ILLUSTRATIVE ASSUMPTION: largest day-7 loss we would accept, in points
+LIMIT = 0.5                      # ILLUSTRATIVE ASSUMPTION: largest day-7 loss I would accept, in points
 LIMITS = (0.25, 0.5, 1.0)        # the verdict is shown at all three
 PLANNED_SHARE = 0.5              # ASSUMPTION: the plan was a 50/50 split
 SPLIT_CUTOFFS = (0.01, 0.0005)   # a common cut-off, and the one Microsoft describes
@@ -250,7 +251,7 @@ record("break_clearly_worse", first_true(lambda n: not what_if(day7, n).clearly_
        "missing players, none returned", ",d", True)
 record("break_rule", first_true(lambda n: what_if(day7, n).passes()),
        "missing players, none returned", ",d", True)
-record("break_rule_vs_gap", NUMBERS["break_rule"]["value"] / GAP, "times the gap we saw", ".1f", True)
+record("break_rule_vs_gap", NUMBERS["break_rule"]["value"] / GAP, "times the gap I saw", ".1f", True)
 # The 789 is itself noisy: a fair split could have hidden up to about 590 more missing players.
 record("gap_plus_chance", GAP + NUMBERS["split_usual_gap"]["value"], "missing players", ",.0f", True)
 
@@ -299,7 +300,7 @@ record("most_rounds", rounds.max(), "rounds by one player", ",d")
 record_result("no_extreme", no_extreme)
 
 # ----------------------------------------------------------------------------
-# 9. EXPLORATORY, done after seeing the data: how much of the change may predate the gate?
+# 9. EXPLORATORY, done after seeing the data: how much of the change may have nothing to do with the gate?
 #
 #    ASSUMPTION: players with under 30 rounds never met a gate. Then the gate cannot change who
 #    reaches 30 rounds, which is the only reason rule 8 is relaxed here. Rounds are not levels,
@@ -353,7 +354,69 @@ record("explore_before_gate_most", max(spread), "points of the drop, highest of 
 pd.DataFrame(table).to_csv(OUT / "before_gate.csv", index=False, float_format="%.4f")
 
 # ----------------------------------------------------------------------------
-# 10. Wording guards: if one of these fails, the sentences built on it are wrong
+# 10. EXPLORATORY, done after seeing the data: how far did players get?
+#
+#     Among players who reached 20 rounds, the share of each group that reached k rounds.
+#     ASSUMPTION: a player with 20 rounds had not reached level 30, so both groups had played the
+#     same game until then. Rounds are not levels. Never compares day-7 return, so rule 8 stands.
+# ----------------------------------------------------------------------------
+START, STOP = 20, 200
+sorted_rounds = {v: np.sort(rounds[df["version"] == v].to_numpy()) for v in ("gate_30", "gate_40")}
+got_to = lambda version, k: int(len(sorted_rounds[version]) - np.searchsorted(sorted_rounds[version], k))   # players with k rounds or more
+
+
+def reached(k, start=START):
+    """Result() works for any yes/no measure: here 'came back' means 'reached k rounds'."""
+    return Result(got_to("gate_30", start), got_to("gate_30", k), got_to("gate_40", start), got_to("gate_40", k))
+
+
+call = lambda r: "too close to call" if r.low <= 0 <= r.high else ("ahead" if r.change > 0 else "behind")
+curve = {k: reached(k) for k in range(START, STOP + 1)}
+pd.DataFrame([{"rounds": k, "reached_30": r.x30, "reached_40": r.x40, "change": r.change, "low": r.low,
+               "high": r.high, "gate_40_is": call(r)} for k, r in curve.items()]).to_csv(OUT / "reached.csv", index=False, float_format="%.4f")
+E = "(exploratory)"
+record("far_start_30", curve[START].n30, f"players who reached 20 rounds {E}", ",d")
+record("far_start_40", curve[START].n40, f"players who reached 20 rounds {E}", ",d")
+for k in (30, 40, 50, 75, 100, 150):
+    r = curve[k]
+    record(f"far_{k}_30", r.rate30, f"% of those who reached 20 rounds {E}", ".2f")
+    record(f"far_{k}_40", r.rate40, f"% of those who reached 20 rounds {E}", ".2f")
+    record(f"far_{k}_per_100_30", r.rate30, f"of every 100 who reached 20 rounds {E}", ".0f")
+    record(f"far_{k}_per_100_40", r.rate40, f"of every 100 who reached 20 rounds {E}", ".0f")
+    for part in ("change", "low", "high"):
+        record(f"far_{k}_{part}", getattr(r, part), f"points {E}", "+.2f")
+record("far_50_extra", curve[50].change, f"extra players per 100 {E}", "+.1f")
+peak = max(curve, key=lambda k: curve[k].change)
+record("far_peak_rounds", peak, f"rounds, where the lead is largest {E}", ".0f")
+record("far_peak_change", curve[peak].change, f"points {E}", "+.2f")
+ahead = [k for k, r in curve.items() if call(r) == "ahead"]
+record("far_ahead_from", min(ahead), f"rounds, first point where the lead is clear {E}", ".0f")
+record("far_ahead_to", max(ahead), f"rounds, last point where the lead is clear {E}", ".0f")
+for start in (25, 30):                                          # the same comparison from other starting points
+    r = reached(50, start)
+    for part in ("change", "low", "high"):
+        record(f"far_50_from_{start}_{part}", getattr(r, part), f"points {E}", "+.2f")
+# The peak was picked after looking at many points, so give it a much wider range: Bonferroni over all of them.
+Z_all = stats.norm.ppf(1 - 0.05 / 2 / (STOP - START))
+record("far_50_low_all_points", curve[50].change - Z_all * curve[50].se, f"points, allowing for all 180 comparisons {E}", "+.2f")
+record("far_50_high_all_points", curve[50].change + Z_all * curve[50].se, f"points, allowing for all 180 comparisons {E}", "+.2f")
+# And the same milestones out of everyone who installed, with no starting point chosen at all.
+for k in (20, 50, 150):
+    r = reached(k, 0)
+    assert (r.n30, r.n40) == (N30, N40)
+    for part in ("change", "low", "high"):
+        record(f"all_reached_{k}_{part}", getattr(r, part), f"points, of all installs {E}", "+.2f")
+# Average rounds, without the one extreme player
+m = rest.groupby("version")["sum_gamerounds"].agg(["mean", "var", "size"])
+mean30, mean40 = m.loc["gate_30", "mean"], m.loc["gate_40", "mean"]
+se_mean = math.sqrt((m["var"] / m["size"]).sum())
+record("mean_rounds_30", mean30, "rounds per player, without the one extreme player", ".2f")
+record("mean_rounds_40", mean40, "rounds per player, without the one extreme player", ".2f")
+for name, v in (("change", mean40 - mean30), ("low", mean40 - mean30 - Z * se_mean), ("high", mean40 - mean30 + Z * se_mean)):
+    record(f"mean_rounds_{name}", v, "rounds", "+.2f")
+
+# ----------------------------------------------------------------------------
+# 11. Wording guards: if one of these fails, the sentences built on it are wrong
 # ----------------------------------------------------------------------------
 assert day7.clearly_worse, "'clearly worse' no longer holds for the main result"
 assert not harsh.clearly_worse and not mirror.clearly_worse, "'clearly worse' now survives the stress tests"
@@ -364,16 +427,21 @@ assert SPLIT_CUTOFFS[1] < split.pvalue < SPLIT_CUTOFFS[0], "the two cut-offs no 
 assert Z * se_equal > LIMIT, "two identical groups would no longer fail the 0.5 rule"
 assert usual.clearly_worse and abs(usual.change - day7.change) < 0.01, "'would barely move' no longer holds"
 assert light.clearly_worse and light.change - day7.change > 0.2, "at 4% the change no longer shrinks noticeably"
-assert main_parts["mix"] < 0 and main_parts["light"] < 0, "'part of the drop may predate the gate' no longer holds"
-assert all(0.4 < v / abs(day7.change) < 0.65 for v in spread), "'about half may predate the gate' fails"
+assert main_parts["mix"] < 0 and main_parts["light"] < 0, "'part of the gap may have nothing to do with the gate' no longer holds"
+assert all(0.4 < v / abs(day7.change) < 0.65 for v in spread), "'about half may have nothing to do with the gate' fails"
 assert same_mix[2] < 0 and same_mix[1] < -LIMIT, "with the same mix, the main verdicts no longer hold"
 assert round(-10 * day7.change) == 8 == round(10 * day7.rate30) - round(10 * day7.rate40), "'8 fewer per 1,000' no longer holds"
+assert call(curve[30]) == call(curve[150]) == "too close to call", "'level at 30 rounds, too close to call at 150' fails"
+assert all(call(curve[k]) == "ahead" for k in (40, 50, 75, 100)), "'more kept going past 30 rounds' fails"
+assert 45 <= peak <= 55 and 30 < min(ahead) <= 40 and 100 <= max(ahead) < 150, "'peaked near 50 and had faded by 150' fails"
+assert NUMBERS["mean_rounds_low"]["value"] < 0 < NUMBERS["mean_rounds_high"]["value"], "average rounds now differ"
+assert reached(50, 25).low > 0 and reached(50, 30).low > 0, "the lead at 50 depends on the starting point"
 assert NUMBERS["break_rule"]["value"] > NUMBERS["gap_plus_chance"]["value"]
 for m in LIMITS:
     assert no_extreme.passes(m) == day7.passes(m)
 
 # ----------------------------------------------------------------------------
-# 11. Cross-check against figures worked out separately from published totals
+# 12. Cross-check against figures worked out separately from published totals
 # ----------------------------------------------------------------------------
 N = {k: v["value"] for k, v in NUMBERS.items()}
 pts = lambda r: f"{r.change:.2f}, {r.low:+.2f} to {r.high:+.2f}, p = "
@@ -413,6 +481,14 @@ CHECKS = [
      f"{heavy30.change:.2f}, {heavy30.low:+.2f} to {heavy30.high:+.2f}"),
     ("Exploratory: change with the same mix", "-0.53, -0.97 to -0.09",
      f"{same_mix[0]:.2f}, {same_mix[1]:+.2f} to {same_mix[2]:+.2f}"),
+    ("Reached 20 rounds: gate 30, gate 40", "20,736 / 20,684", f"{curve[20].n30:,} / {curve[20].n40:,}"),
+    *[(f"Of those, reached {k} rounds", want, f"{curve[k].rate30:.2f}% / {curve[k].rate40:.2f}%, {curve[k].change:+.2f} ({curve[k].low:+.2f} to {curve[k].high:+.2f})")
+      for k, want in ((30, "80.32% / 80.32%, -0.01 (-0.77 to +0.76)"), (40, "65.42% / 66.85%, +1.43 (+0.51 to +2.34)"),
+                      (50, "54.63% / 57.22%, +2.59 (+1.63 to +3.54)"), (75, "38.84% / 40.52%, +1.68 (+0.74 to +2.63)"),
+                      (100, "29.75% / 30.69%, +0.95 (+0.06 to +1.83)"), (150, "18.92% / 19.15%, +0.22 (-0.53 to +0.98)"))],
+    ("Average rounds, without the extreme player", "51.34 / 51.30 (-1.38 to +1.30)",
+     f"{mean30:.2f} / {mean40:.2f} ({N['mean_rounds_low']:+.2f} to {N['mean_rounds_high']:+.2f})"),
+    ("Lead at 50 rounds, starting from 25 / 30", "+3.07 / +3.23", f"{reached(50, 25).change:+.2f} / {reached(50, 30).change:+.2f}"),
 ]
 cross = pd.DataFrame(CHECKS, columns=["check", "expected", "from_raw_file"])
 cross["result"] = np.where(cross["expected"] == cross["from_raw_file"], "PASS", "FAIL")

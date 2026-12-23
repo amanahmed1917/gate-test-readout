@@ -1,5 +1,5 @@
 ---
-title: "Keep the first gate at level 30"
+title: "Does a later gate bring players back?"
 jupyter: python3
 ---
 
@@ -9,119 +9,142 @@ from _numbers import *
 ```
 
 ::::: {.memo}
-[An independent readout of a public practice dataset, written as if for the product manager. Aman Ahmed, 23 December 2026.]{.meta}
+[Aman Ahmed · December 2026 · Data: Cookie Cats A/B test, Kaggle]{.meta}
 
-[The gate‑40 group came back less on day 7, and this test does not show that moving the gate is safe.]{.lede}
+[For a while the later gate looked like it was working. But fewer of its players came back on day 7, so I’d leave the gate at level 30.]{.lede}
 
 :::: {.spread}
 ::: {.text}
-## What was tested
+In the puzzle game Cookie Cats, a gate makes you wait or pay before you can go on. This test moved the first one from level 30 to level 40 for about half of new players. The usual reading stops at one retention number. I’ve worked as a product analyst, so I care more about what a team should do with it than whether it’s statistically significant. I followed the players first, to see how far they got.
+:::
 
-At a gate, players wait or pay to go on. We assume the hope was that a later first gate would keep more players. The studio reportedly split `{python} n("players_total")` new players at random between the existing gate at level 30 and a gate at level 40. This memo analyses the published results afterwards: who came back 7 days after installing, whether or not they reached a gate.
+::: {.side .ruled}
+**`{python} n("players_total")` new players**
+
+[]{.swatch .g30}`{python} n("players_30")` met their first gate at level 30
+
+[]{.swatch .g40}`{python} n("players_40")` met it at level 40
 :::
 ::::
 
+## More players got past the 30s with the later gate, but the lead didn’t last
+
 :::: {.spread}
 ::: {.text}
-## What happened
-
-In the gate‑30 group `{python} n("day7_rate_30")`% came back, against `{python} n("day7_rate_40")`% in the gate‑40 group. That is `{python} size("day7_change")` percentage points less, or about `{python} n("day7_per_1000")` fewer returning players per 1,000 installs.
-
-The range of true changes that fit this data reasonably well, called the 95% interval, runs from `{python} rng("day7")`. All of it is below zero. That is what we mean by **clearly worse**.
-
-## How sure we are
-
-**Is gate 40 clearly worse?** Yes in the real data, but not in our harshest check. The groups are `{python} n("gap")` players apart, a warning sign for a 50/50 split. The harshest reading: `{python} n("gap")` gate‑30 players went missing and none came back. With them, the range just reaches zero.
-
-**Has gate 40 shown it is safe to ship?** No, in either case. Our limit is a loss of 0.5 points, chosen as an illustration, and both ranges go past it. This question decides, because gate 30 is the default and the change has to earn its place.
+I started with everyone who reached 20 rounds, since both groups should have seen the same game up to there. They were level at 30, then the gate‑40 group pulled ahead, which fits the gate doing its job, though rounds only stand in for levels. By 150 it’s too close to call. This is exploratory: I found it after looking at the data.
 :::
 
-::: {.side}
+::: {.side .ruled}
+[`{python} f"{V['mean_rounds_30']:.0f}"`]{.key-figure}
+rounds per player on average with either gate, so the test shows no rise in total play. This leaves out one player with nearly 50,000.
+:::
+::::
+
 ```{python}
 #| output: asis
-print(figure("01_change.svg", "Change in day-7 return rate, gate 40 minus gate 30, in percentage points. Lines show the 95% interval. The hollow dot is a what-if, not data.",
-  "Two ranges. Real data: minus 0.82 points, from minus 1.33 to minus 0.31. Harshest case: minus 0.49, from minus 0.99 to plus 0.01. Both reach past our limit of minus 0.5."))
+print(figure("02_far.svg", "Gate 40’s lead per 100 players who reached 20 rounds. Pale band: 95% interval, true leads that fit this data reasonably well.",
+  "A curve of gate 40's lead by rounds played. Level at 30 rounds, 2.6 more players in every 100 at 50 rounds, 57.2 against 54.6, and too close to call at 150.", source=""))
 ```
-:::
-::::
+
+## Yet fewer gate‑40 players came back on day 7
 
 :::: {.spread}
 ::: {.text}
-## The main doubt
-
-**Part of the drop may have been there before the gate.** The gate‑40 group holds more light players, meaning under 30 rounds, who had probably not met a gate yet. Its light players also came back slightly less. Together these make up about half of the `{python} size("day7_change")` points: `{python} n("explore_before_gate_least")` to `{python} n("explore_before_gate_most")`, depending on the cut-off.
-
-We checked this after seeing the data, and rounds are not levels, so it is a clue and not proof. Give both groups the same mix of light and heavier players, and gate 40 still fails our limit.
+You’d expect that lead to show up on day 7. It didn’t. For every 1,000 installs, about `{python} n("day7_per_1000")` fewer players came back with the later gate. The 95% interval, `{python} rng("day7")` points, is a loss from end to end.
 :::
 
-::: {.side}
-[About half]{.key-figure}
-of the `{python} size("day7_change")`-point drop may have been there before the gate: `{python} n("explore_before_gate_least")` to `{python} n("explore_before_gate_most")` points, depending on the cut-off.
+::: {.side .ruled}
+[`{python} n("day7_change")`]{.key-figure}
+percentage points, counting everyone who installed the game.
 :::
 ::::
 
-:::: {.spread .new-page}
-::: {.text}
-## The warning sign: `{python} n("gap")` players apart
-
-We assume the plan was a 50/50 split. Chance alone would usually keep the gap within about 590 players. The split test gives p = `{python} n("split_p")`. That raises an alarm at a common cut-off of 0.01, but not at the more cautious 0.0005 that [Microsoft describes](https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/). The same article says not to trust a test with a confirmed mismatch until its cause is found.
-
-The whole gap is among players with under 30 rounds. So its cause probably came before the gate, in how players were assigned or recorded.
-:::
-
-::: {.side}
 ```{python}
 #| output: asis
-print(figure("02_bands.svg", "Extra players in the gate-40 group, by rounds played in 14 days.",
-  "Extra players in the gate-40 group: 120 with 0 rounds, 447 with 1 to 9, 265 with 10 to 29, and 43 fewer with 30 or more."))
+print(figure("03_missing.svg", "Players who came back on day 7, out of every 1,000. Source: Cookie Cats A/B test, Kaggle.",
+  "Out of every 1,000 players, 190 came back with the gate at level 30 and 182 with it at level 40: 8 fewer.", source=""))
 ```
-:::
-::::
+
+## I’d keep the gate at level 30
 
 :::: {.spread}
 ::: {.text}
-## How strict our rule is
-
-The results were already public when we chose this rule, so we show the decision at three limits. The rule is strict: if the two gates were truly equal, gate 40 would still pass only about `{python} n("chance_pass_if_equal")`% of the time.
-
-So failing means "not shown to be safe". It is not evidence of harm by itself, and it does not show that the gate caused the whole drop.
+The later gate has shown no lasting gain, and the loss could be as big as `{python} size("day7_low")` points, which is more than I’d accept. The split bothers me too: the groups are `{python} n("gap")` players apart, and about half of the day‑7 gap may have nothing to do with the gate.
 :::
 
-::: {.side}
+::: {.side .ruled}
+[0.5 points]{.key-figure}
+is the biggest day‑7 loss I’d accept. A team could set its own limit.
+:::
+::::
+
+## About half of that gap may have nothing to do with the gate {#doubt .new-page}
+
+:::: {.spread}
+::: {.text}
+More of the gate‑40 group stopped before 30 rounds, and those early leavers came back slightly less often. They probably stopped too soon to have met a gate, so I can’t pin that part on it. It comes to `{python} n("explore_before_gate_least")` to `{python} n("explore_before_gate_most")` of the `{python} size("day7_change")` points, depending on where I draw the line.
+
+I went looking because the groups are so uneven. In a 50/50 split, which I assume was the plan, chance alone would usually keep them within `{python} f"{round(V['split_usual_gap'], -1):.0f}"` players. I made this check after seeing the data.
+:::
+
+::: {.side .ruled}
+[`{python} n("gap")`]{.key-figure}
+more players in the gate‑40 group. The whole gap sits below 30 rounds.
+:::
+::::
+
 ```{python}
 #| output: asis
-print(verdicts())
+print(figure("04_eight.svg", "The same 8 players per 1,000, sorted by what could explain them. Rounded from the points above.",
+  "Eight squares. About 4 may have nothing to do with the gate, a 5th depends where I draw the line, and the gate could explain the other 3.", source=""))
 ```
-Mirror case: remove `{python} n("gap")` players who did not come back from gate 40.
-:::
-::::
+
+## Even in the harshest check, the loss could be bigger than I’d accept
 
 :::: {.spread}
 ::: {.text}
-## What it takes to break the result
+I’d accept a day‑7 loss of up to 0.5 points, and I call that my safety line. For the harshest check, I added `{python} n("gap")` players to the gate‑30 group and assumed none came back. Gate 40 is then no longer clearly worse, but it still misses that line.
 
-If none of the missing players had come back, "clearly worse" stops holding at `{python} n("break_clearly_worse")` missing players, just under the gap we saw. Gate 40 passes our rule only at `{python} n("break_rule")`. But if just 8 of the `{python} n("gap")` had come back, gate 40 would be clearly worse again.
-
-This covers one kind of bias. If the groups hold different types of player, no head count can repair it. [Try it yourself](tryit.html).
+The line is strict. If the two gates were truly equal, gate 40 would clear it only about `{python} n("chance_pass_if_equal")`% of the time, so a miss means “not shown to be safe”. On its own it doesn’t show harm.
 :::
 
-::: {.side}
+::: {.side .ruled}
 [`{python} n("break_rule")`]{.key-figure}
-missing players before gate 40 passes, about `{python} n("break_rule_vs_gap")` times the gap we saw.
+missing players, none of them returning, before gate 40 clears my line. [Try it yourself](tryit.html#break).
 :::
 ::::
 
+```{python}
+#| output: asis
+print(figure("05_rule.svg", "Gate 40’s change on day 7, in percentage points, with 95% intervals. Source: Cookie Cats A/B test, Kaggle.",
+  "Real data: from minus 1.33 to minus 0.31. Harshest check, a what-if: from minus 0.99 to plus 0.01. Both reach past my safety line at minus 0.5.", source=""))
+```
+
+## The best case against me: some players did get further
+
 :::: {.spread}
 ::: {.text}
-## If the split is suspicious, why decide at all?
+More players got past the 30s with the later gate, and that lead shows up even when I count everyone who installed. A gate asks players to wait or pay, and this file says nothing about who paid. If getting more players past the 30s turned out to be worth money, I’d change my mind and run the test again.
+:::
 
-Because the two choices are not equal. Keeping gate 30 changes nothing for players and can be revisited. Shipping gate 40 is the step that needs trustworthy evidence, and this test does not give it.
+::: {.side .ruled}
+[`{python} n("all_reached_50_change")`]{.key-figure}
+points: the later gate’s lead in installs that reached 50 rounds (95% interval `{python} rng("all_reached_50")`).
+:::
+::::
 
-## What to do next
+## I’d fix the split before testing again
 
-1. **Keep the first gate at level 30.**
-2. **Find the cause of the uneven split** in the assignment logs. The studio would have them; we do not.
-3. **Only then, retest,** and only if there is still a business reason to want gate 40. Track revenue, and plan for about 97,000 players per group, about twice this test.
+:::: {.spread}
+::: {.text}
+Why decide at all, if the split looks wrong? Because keeping gate 30 changes nothing for players, and it can be revisited. Moving the gate is the step that needs evidence I trust.
+
+I’d ask for the assignment logs first. Until someone can explain the `{python} n("gap")` players, another test could have the same problem. After that, if there’s still a reason to want the later gate, I’d track revenue too.
+:::
+
+::: {.side .ruled}
+[Twice]{.key-figure}
+as many players, about 97,000 per group, for two equal gates to clear my line 80% of the time.
 :::
 ::::
 
@@ -130,46 +153,89 @@ Because the two choices are not equal. Keeping gate 30 changes nothing for playe
 
 :::: {.columns-2}
 ::: {}
-**How much of the drop may predate the gate?** Exploratory, done after seeing the data. Parts of the `{python} n("day7_change")`-point change:
+::: {.topic}
+**How far players got.** Exploratory. The start at 20 rounds is my choice, so here is the lead at 50 rounds from three starts:
+
+```{python}
+#| output: asis
+print(starts())
+```
+
+The lead is clear from `{python} n("far_ahead_from")` to `{python} n("far_ahead_to")` rounds. One doubt: fewer gate‑40 installs reached 20 rounds in the first place (`{python} n("all_reached_20_change")` points, `{python} rng("all_reached_20")`), so the two groups may already have differed there.
+:::
+
+::: {.topic}
+**The uneven split.** Extra gate‑40 players, by rounds played:
+
+```{python}
+#| output: asis
+print(bands())
+```
+
+The split test gives p = `{python} n("split_p")`. That raises an alarm at a cut-off of 0.01, but not at the more cautious 0.0005 that [Microsoft describes](https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/). The same article says not to trust a test with a confirmed mismatch until its cause is found. The mix of bands does not clearly differ in a single test (p = `{python} n("mix_p")`).
+:::
+
+::: {.topic}
+**What may have nothing to do with the gate.** Exploratory. Parts of the `{python} n("day7_change")`-point change:
 
 ```{python}
 #| output: asis
 print(before_gate())
 ```
 
-This assumes light players never met a gate, so the gate could not change who became a heavier player. At 35 rounds some may have. Rounds are not levels, so this is not proof.
+This assumes light players never met a gate. At 35 rounds some may have. With the same mix of light and heavier players in both groups, the change is `{python} n("explore_same_mix")` (`{python} rng("explore_same_mix")`), which misses my line at 0.5 and clears it at 1.0.
+:::
 
-At the 30-round line, light players changed by `{python} n("explore_change_light")` points (`{python} rng("explore_change_light")`) and heavier players by `{python} n("explore_change_heavy")` (`{python} rng("explore_change_heavy")`), which is not clearly worse. With the same mix in both groups, the change is `{python} n("explore_same_mix")` (`{python} rng("explore_same_mix")`). That fails our 0.5 limit but would pass at 1.0.
-
-**A trap we avoid.** Comparing only players who played a lot is not a fair test, because rounds happen after assignment. A comparison of players who truly reached level 30 could be fair, since both groups are treated alike until then. The file has rounds, not levels, so we can't make it.
-
-**Sample size** (80% power). This test could reliably detect a day-7 change of about `{python} n("smallest_detectable")` points. Per group, it takes about 96,000 players to detect a true 0.5-point change, and about 97,000 to pass our rule if the gates are truly equal.
+::: {.topic}
+**A trap.** Comparing day‑7 return only among players who played a lot is not a fair test, because rounds happen after the groups are set. A comparison of players who truly reached level 30 could be fair, but the file has rounds instead of levels.
+:::
 :::
 
 ::: {}
-**Two measures.** Day 7 is primary: we assume many players had not met a gate within a day. Day 1 is not clear.
+::: {.topic}
+**My safety line at three settings.** The results were already public when I set it, so I show more than one.
+
+```{python}
+#| output: asis
+print(verdicts())
+```
+
+Mirror check: remove `{python} n("gap")` players who did not come back from gate 40. With none returning, “clearly worse”, meaning the whole interval is below zero, stops holding at `{python} n("break_clearly_worse")` missing players. If just 8 of the `{python} n("gap")` had come back, it would hold again. This covers missing players only: no head count can repair groups that hold different types of player.
+:::
+
+::: {.topic}
+**Two measures.** Day 7 is primary, because I assume many players had not met a gate within a day. Day 1 is not clear.
 
 ```{python}
 #| output: asis
 print(measures())
 ```
 
-Adjusted p-values use Holm's method for two measures.
+Adjusted p-values use Holm’s method for two measures.
+:::
 
-**Three methods, one dataset.** They agree because the sample is large. They share the same data, so this is not three separate proofs.
+::: {.topic}
+**Three methods, one dataset.** They agree because the sample is large and the data is the same, so this is one piece of evidence.
 
 ```{python}
 #| output: asis
 print(methods())
 ```
 
-If the groups are otherwise comparable, the chance that gate 30 is better is `{python} n("day7_chance_30_better")`% (harshest case `{python} n("harsh_chance_30_better")`%). The chance that the loss exceeds 0.5 points is `{python} n("day7_chance_loss_over_half")`% (`{python} n("harsh_chance_loss_over_half")`%).
+If the groups are otherwise comparable, the chance that gate 30 is better is `{python} n("day7_chance_30_better")`% (harshest check `{python} n("harsh_chance_30_better")`%), and that the loss exceeds 0.5 points `{python} n("day7_chance_loss_over_half")`% (`{python} n("harsh_chance_loss_over_half")`%).
+:::
 
-**Checks.** Every player is kept as assigned. One has about 50,000 rounds; without them the change is still `{python} n("no_extreme_change")`. Median rounds: `{python} n("median_rounds_30")` for gate 30, `{python} n("median_rounds_40")` for gate 40. The mix of light and heavy players does not clearly differ in a single test (p = `{python} n("mix_p")`). At 4% returning, the rate for players with under 30 rounds, `{python} n("gap")` missing players would leave a change of `{python} n("light_change")` (`{python} rng("light")`).
+::: {.topic}
+**Sample size** (80% power). This test could reliably detect a day‑7 change of about `{python} n("smallest_detectable")` points. Detecting 0.5 points takes about 96,000 players per group.
+:::
 
-**Not in the file:** level reached, revenue, dates, country, device. We can't see how the studio assigned players or collected the data.
+::: {.topic}
+**Other checks.** Without the player with nearly 50,000 rounds the change is still `{python} n("no_extreme_change")`. Median rounds are `{python} n("median_rounds_30")` for gate 30 and `{python} n("median_rounds_40")` for gate 40. If `{python} n("gap")` players had gone missing and 4% of them had come back, the usual rate for players with under 30 rounds, the change would be `{python} n("light_change")` (`{python} rng("light")`). The file has no level reached, revenue, dates, country or device.
+:::
 
-**Sources.** [Kaggle](https://www.kaggle.com/datasets/mursideyarkin/mobile-games-ab-testing-cookie-cats), first released through a DataCamp project. Not affiliated with Tactile Entertainment.
+::: {.topic}
+**Sources.** [Kaggle](https://www.kaggle.com/datasets/mursideyarkin/mobile-games-ab-testing-cookie-cats), first released through a DataCamp project. I did not run this test and have no link to Tactile Entertainment, the studio that did.
+:::
 :::
 ::::
 ::::

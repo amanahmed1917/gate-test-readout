@@ -30,7 +30,7 @@ async function open(url, width, height, scale = 1) {
   await send("Page.navigate", {url: HOME + url}, sessionId);
   const ready = `document.querySelectorAll("img[data-src]").forEach(i => { i.src = i.dataset.src; delete i.dataset.src; }), document.readyState === "complete" && document.fonts.status === "loaded" && [...document.images].every(i => i.complete && i.naturalWidth > 0)
     && (!document.querySelector(".reveal") || (window.Reveal?.isReady() && (!location.search.includes("print-pdf") || document.querySelectorAll(".pdf-page").length === document.querySelectorAll(".slides section").length)))
-    && (!document.querySelector(".tryit") || !!document.querySelector(".tryit[data-ready]"))`;
+    && [...document.querySelectorAll(".tryit, .follow")].every(part => "ready" in part.dataset)`;
   const end = Date.now() + 20000;
   while (true) {
     const {result} = await send("Runtime.evaluate", {expression: ready}, sessionId).catch(() => ({result: {}}));

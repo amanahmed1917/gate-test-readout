@@ -4,6 +4,7 @@ project:
   resources:
     - design/generated/web/*
     - tryit_view.js
+    - follow_view.js
     - gate_logic.js
     - figures/**
     - slides.pdf

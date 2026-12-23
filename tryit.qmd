@@ -1,5 +1,5 @@
 ---
-title: "Try to break this result"
+title: "Explore the test"
 jupyter: python3
 format:
   html:
@@ -8,38 +8,60 @@ format:
 
 ```{python}
 #| output: asis
+import csv
 import json
 from _numbers import V, n
 
+rows = list(csv.DictReader(open("data/processed/reached.csv")))
+reached = json.dumps({"x30": [int(r["reached_30"]) for r in rows], "x40": [int(r["reached_40"]) for r in rows]})   # group counts only
 counts = json.dumps({"n30": V["players_30"], "x30": V["day7_returned_30"], "n40": V["players_40"],
                      "x40": V["day7_returned_40"], "gap": V["gap"], "limit": 0.5})
 light, usual = V["light_rate"], V["day7_rate_30"]
 at = lambda share: f"calc(12px + {share / 100:.4f} * (100% - 24px))"      # where the slider's handle sits
 FENCE = "`" * 3                                  # raw HTML, so Quarto leaves it alone
 print(f"""{FENCE}{{=html}}
-<div class="tryit">
+<section class="follow" aria-label="Follow the players">
+<script type="application/json" id="reached">{reached}</script>
+<p class="part">Follow the players</p>
+<h2 class="ask">Of every 100 players who reached 20 rounds, how many <span class="keep">reached <input id="rounds" class="field short" type="number" inputmode="numeric" min="20" max="200" step="1" value="50" aria-label="Rounds, 20 to 200">?</span></h2>
+<div class="pair" aria-live="polite">
+  <p class="g30"><b></b><span>with the first gate<br>at level 30</span></p>
+  <p class="g40"><b></b><span>with the first gate<br>at level 40</span></p>
+  <div class="says"><p class="answer"></p><p class="context"></p></div>
+</div>
+<figure>
+  <figcaption><b>Gate 40’s lead</b>, in players per 100. <span class="key"><i class="swatch g40"></i>Clearly ahead</span> <span class="key"><i class="swatch band"></i>95% interval</span> <span class="key"><i class="same-key"></i>Same as gate 30</span></figcaption>
+  <svg role="img"></svg>
+  <input id="rounds-slide" type="range" min="20" max="200" step="1" value="50" aria-label="Rounds">
+  <div class="scale" aria-hidden="true"></div>
+</figure>
+<p class="limits">Rounds are counted over each player’s first 14 days. They only stand in for levels, which this file doesn’t have. Source: Cookie Cats A/B test, Kaggle.</p>
+</section>
+<script type="module" src="follow_view.js"></script>
+<section class="tryit" id="break" aria-label="Try to break the day-7 result">
 <script type="application/json" id="counts">{counts}</script>
-<p class="intro">The two groups are {n("gap")} players apart. What if some gate-30 players were never recorded?</p>
-<p class="ask">Suppose <input id="missing" class="field" type="number" inputmode="numeric" min="0" max="3000" step="1" value="0" aria-label="Players missing from the gate-30 group, 0 to 3,000"> players went missing from the gate-30 group, <span class="keep">and <input id="share" class="field short" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="0" aria-label="Percent of them who came back on day 7">%</span> of them came back on day 7.</p>
+<p class="part">Try to break the day-7 result</p>
+<p class="intro">The groups are {n("gap")} players apart. What if some gate-30 players were never recorded?</p>
+<h2 class="ask">Suppose <input id="missing" class="field" type="number" inputmode="numeric" min="0" max="3000" step="1" value="0" aria-label="Players missing from the gate-30 group, 0 to 3,000"> players went missing from the gate-30 group, <span class="keep">and <input id="share" class="field short" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="0" aria-label="Percent of them who came back on day 7">%</span> of them came back on day 7.</h2>
 <div class="sliders">
   <div class="slide"><label for="missing-slide">Missing players</label>
     <input id="missing-slide" type="range" min="0" max="3000" step="1" value="0">
-    <div class="marks"><span class="mark gap" style="left:{at(100 * V["gap"] / 3000)}">{n("gap")}, the gap we saw</span></div></div>
+    <div class="marks"><span class="mark gap" style="left:{at(100 * V["gap"] / 3000)}">{n("gap")}, the gap I saw</span></div></div>
   <div class="slide"><label for="share-slide">Share of them who came back</label>
     <input id="share-slide" type="range" min="0" max="100" step="1" value="0">
     <div class="marks"><span class="mark" style="left:{at(usual)}">{usual:.0f}% average player</span><span class="mark low" style="left:{at(light)}">{light:.0f}% players with under 30 rounds</span></div></div>
-  <div class="buttons"><button id="harshest" type="button">Our harshest case</button><button id="real" type="button">Back to the real data</button></div>
+  <div class="buttons"><button id="harshest" type="button">My harshest check</button><button id="real" type="button">Back to the real data</button></div>
 </div>
 <section class="result">
   <p class="label"></p><p class="answer" aria-live="polite"></p><p class="context" aria-live="polite"></p>
   <div class="verdicts">
     <p id="worse">Is gate 40 clearly worse?<b></b><span></span></p>
-    <p id="passes">Does gate 40 pass our 0.5-point rule?<b></b><span></span></p>
+    <p id="passes">Does gate 40 clear my safety line?<b></b><span></span></p>
   </div>
-  <figure><figcaption>Day-7 change, in percentage points. Line: true changes that fit the numbers reasonably well (95% interval).</figcaption><svg role="img"></svg></figure>
+  <figure><figcaption>Gate 40’s change on day 7, in percentage points, with its 95% interval.</figcaption><svg role="img"></svg></figure>
 </section>
-<p class="limits">This page tests one story: missing gate-30 players. It can’t test other kinds of bias. Part of the real drop may have been there before the gate: <a href="memo.html#the-main-doubt">see the memo</a>. The 0.5-point limit is our own illustrative choice. Source: Cookie Cats A/B test, Kaggle.</p>
-</div>
+<p class="limits">My safety line is a loss of 0.5 points, and it’s my own choice. This part tests one story, missing gate-30 players, and no other kind of bias. About half of the real gap may have nothing to do with the gate: <a href="memo.html#doubt">see the memo</a>. Source: Cookie Cats A/B test, Kaggle.</p>
+</section>
 <script type="module" src="tryit_view.js"></script>
 {FENCE}""")
 ```

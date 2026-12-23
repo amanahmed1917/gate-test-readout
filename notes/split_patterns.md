@@ -1,14 +1,14 @@
 # What each pattern would suggest (written before the bands were counted)
 
 Written on 23 December 2026, before `analysis.py` counted players by rounds. The dataset is
-public and widely analysed, so this is not a pre-registration. It only stops us choosing the
+public and widely analysed, so this is not a pre-registration. It only stops me choosing the
 story after seeing which band looks odd.
 
-**The gap:** gate 30 has 789 fewer players than gate 40. We assume the plan was 50/50.
+**The gap:** gate 30 has 789 fewer players than gate 40. I assume the plan was 50/50.
 
 **The clue:** a player with fewer than 30 rounds is very unlikely to have met either gate, so
 up to that point both groups had the same game. Rounds are not levels: a player can replay a
-level many times. The file has no level data, so this is our assumption, and this is a clue
+level many times. The file has no level data, so this is my assumption, and this is a clue
 and not a test of the cause.
 
 **Bands:** 0 rounds, 1 to 9, 10 to 29, and 30 or more. Player counts only. One chi-square test

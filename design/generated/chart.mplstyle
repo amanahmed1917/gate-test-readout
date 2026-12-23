@@ -2,7 +2,7 @@
 font.family: Inter
 font.size: 10.5
 text.color: 1f2937
-axes.edgecolor: a9b0bb
+axes.edgecolor: 7f8997
 axes.labelcolor: 4b5563
 xtick.color: 4b5563
 ytick.color: 4b5563

@@ -27,3 +27,12 @@ Exploratory: mix / under 30 / 30 or more,-0.29 / -0.21 / -0.32,-0.29 / -0.21 / -
 Exploratory: change under 30 rounds,"-0.33, -0.65 to -0.001","-0.33, -0.65 to -0.001",PASS
 Exploratory: change at 30 or more,"-0.87, -1.94 to +0.19","-0.87, -1.94 to +0.19",PASS
 Exploratory: change with the same mix,"-0.53, -0.97 to -0.09","-0.53, -0.97 to -0.09",PASS
+"Reached 20 rounds: gate 30, gate 40","20,736 / 20,684","20,736 / 20,684",PASS
+"Of those, reached 30 rounds","80.32% / 80.32%, -0.01 (-0.77 to +0.76)","80.32% / 80.32%, -0.01 (-0.77 to +0.76)",PASS
+"Of those, reached 40 rounds","65.42% / 66.85%, +1.43 (+0.51 to +2.34)","65.42% / 66.85%, +1.43 (+0.51 to +2.34)",PASS
+"Of those, reached 50 rounds","54.63% / 57.22%, +2.59 (+1.63 to +3.54)","54.63% / 57.22%, +2.59 (+1.63 to +3.54)",PASS
+"Of those, reached 75 rounds","38.84% / 40.52%, +1.68 (+0.74 to +2.63)","38.84% / 40.52%, +1.68 (+0.74 to +2.63)",PASS
+"Of those, reached 100 rounds","29.75% / 30.69%, +0.95 (+0.06 to +1.83)","29.75% / 30.69%, +0.95 (+0.06 to +1.83)",PASS
+"Of those, reached 150 rounds","18.92% / 19.15%, +0.22 (-0.53 to +0.98)","18.92% / 19.15%, +0.22 (-0.53 to +0.98)",PASS
+"Average rounds, without the extreme player",51.34 / 51.30 (-1.38 to +1.30),51.34 / 51.30 (-1.38 to +1.30),PASS
+"Lead at 50 rounds, starting from 25 / 30",+3.07 / +3.23,+3.07 / +3.23,PASS

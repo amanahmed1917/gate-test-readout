@@ -22,7 +22,7 @@ function set(missing, share, typing) {
   F.shareSlide.setAttribute("aria-valuetext", `${s.share}% came back`);
   const isReal = s.missing === 0, words = explain(D, now, real);
   $(".label").textContent = isReal ? "The real data" : "What-if, not data";
-  $(".answer").textContent = sentence(now);
+  $(".answer").innerHTML = sentence(now).replace("gate-40", '<span class="g40">gate-40</span>');
   $("#worse b").textContent = now.worse ? "Yes" : "No";
   $("#worse span").textContent = words.worse;
   $("#passes b").textContent = now.passes ? "Yes" : "No";
@@ -31,8 +31,9 @@ function set(missing, share, typing) {
   $("#harshest").setAttribute("aria-pressed", s.missing === D.gap && s.share === 0);
   $("#real").setAttribute("aria-pressed", isReal);
   draw();
-  const q = new URLSearchParams(isReal && s.share === 0 ? {} : {missing: s.missing, back: s.share}).toString();
-  try { history.replaceState(null, "", q ? "?" + q : location.pathname); } catch { /* some browsers limit how often */ }
+  const q = new URLSearchParams(location.search);                  // the other part of the page keeps its own setting here too
+  if (isReal && s.share === 0) { q.delete("missing"); q.delete("back"); } else { q.set("missing", s.missing); q.set("back", s.share); }
+  try { history.replaceState(null, "", (String(q) ? "?" + q : location.pathname) + location.hash); } catch { /* some browsers limit how often */ }
 }
 
 function draw() {
@@ -48,9 +49,9 @@ function draw() {
     if (!(left < -3 && phone && v % 2)) out += text(x(v), axis + 19, v === 0 ? "0" : (v < 0 ? "−" : "+") + Math.abs(v).toFixed(step === 1 ? 0 : 1), "tick");
   out += text(pad, H - 6, phone ? "← Came back less" : "← Gate-40 group came back less", "tick", "start") + text(W - pad, H - 6, "More →", "tick", "end");
   out += `<line class="limit" x1="${x(-0.5)}" x2="${x(-0.5)}" y1="28" y2="${axis}"/><line class="zero" x1="${x(0)}" x2="${x(0)}" y1="28" y2="${axis}"/>`;
-  out += text(x(-0.5) + nudge, 18, "Our limit, −0.5", "tick", close ? "end" : "middle") + text(x(0) - nudge, 18, "No change", "", close ? "start" : "middle");
+  out += text(x(-0.5) + nudge, 18, "My safety line, −0.5", "tick", close ? "end" : "middle") + text(x(0) - nudge, 18, "Same as gate 30", "teal", close ? "start" : "middle");
   const y = isReal ? 92 : 78;
-  out += `<line class="range" x1="${x(now.low)}" x2="${x(now.high)}" y1="${y}" y2="${y}"/><circle class="dot${isReal ? "" : " whatif"}" cx="${x(now.change)}" cy="${y}" r="9"/>`;
+  out += `<line class="range${isReal ? "" : " whatif"}" x1="${x(now.low)}" x2="${x(now.high)}" y1="${y}" y2="${y}"/><circle class="dot${isReal ? "" : " whatif"}" cx="${x(now.change)}" cy="${y}" r="9"/>`;
   out += text(x(now.change), y - 18, points(now.change), "big halo");
   const tight = x(now.high) - x(now.low) < 90;                    // no room under the line: put the ends beside it
   out += text(x(now.low) - (tight ? 6 : 0), y + (tight ? 5 : 24), edge(now.low), "halo", tight ? "end" : "middle") + text(x(now.high) + (tight ? 6 : 0), y + (tight ? 5 : 24), edge(now.high), "halo", tight ? "start" : "middle");
@@ -60,7 +61,7 @@ function draw() {
   }
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.innerHTML = out;
-  svg.setAttribute("aria-label", `Change ${points(now.change)} points, range ${edge(now.low)} to ${edge(now.high)}. Zero means no change. Our limit is minus 0.5.`);
+  svg.setAttribute("aria-label", `Change ${points(now.change)} points, range ${edge(now.low)} to ${edge(now.high)}. Zero means no change. My safety line is minus 0.5.`);
 }
 
 const typed = el => el.value === "" ? 0 : parseFloat(el.value);

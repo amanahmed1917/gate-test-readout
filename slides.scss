@@ -26,9 +26,14 @@ html.reveal-print .reveal .go { display: none; } html.reveal-print .reveal a:not
 .reveal .opening h2, .reveal .opening > h2 { font-size: $slide-display; }
 .reveal .opening img.chart { margin-top: $s4; }
 .reveal img.chart { width: 100%; max-width: 100%; margin: $s2 0 0 0; max-height: none; display: block; }
+.reveal img.chart.tight { margin-top: $s1; } .reveal .low { margin-top: $s2; }
+.reveal .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: $s3; margin: $s4 0 0 (-$s3); width: calc(100% + #{$s3}); font-size: $slide-large; }
+.reveal .three > div { padding: $s3; min-height: 330px; } .reveal .three .panel { background: $panel; } .reveal .three p { margin-bottom: $s2; }
+.reveal .big { display: block; font: $strong #{$slide-display}/1.1 $headline; } .reveal span.big.g40 { background: none; color: $gate40; } .reveal .three .big { font-size: $slide-figure; min-height: 104px; } .reveal .three .big.words { font-size: $slide-title; line-height: 1.2; }
 .reveal .controls { color: $text-2; font-size: $slide-label * 0.5; }
 
 .reveal .below { display: block; font-size: $slide-body; line-height: 1.4; margin-top: $s2; max-width: 46em; }
+.reveal .below.large { font-size: $slide-large; text-wrap: balance; }
 .reveal .swatch { display: inline-block; width: 0.8em; height: 0.8em; margin: 0 0.35em 0 0.9em; } .reveal .g30 { background: $gate30; } .reveal .g40 { background: $gate40; }
 
 .reveal .appendix { display: grid; grid-template-columns: 1fr 1fr; gap: $s6; margin-top: $s3; font-size: $slide-label; }

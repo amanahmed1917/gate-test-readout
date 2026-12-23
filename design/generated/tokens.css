@@ -3,20 +3,21 @@
 @font-face { font-family: "Source Serif 4"; src: url("web/source-serif-4.woff") format("woff"); font-weight: 600; font-display: swap; }
 :root {
   --gate30: #0f766e;
-  --gate40: #858f9d;
-  --warning: #b45309;
+  --gate40: #b45309;
+  --gate40-line: #c67a42;
   --text: #1f2937;
   --text-2: #4b5563;
   --background: #f7f7f5;
   --panel: #ffffff;
   --rule: #dcdee1;
-  --line: #a9b0bb;
+  --line: #7f8997;
   --chance: #dfe2e7;
   --chance-core: #c5cad3;
   --headline: "Source Serif 4", Georgia, serif;
   --body: "Inter", system-ui, sans-serif;
   --w-regular: 400;
   --w-strong: 600;
+  --size-hero: 4.0rem;
   --size-display: 2.5rem;
   --size-heading: 1.625rem;
   --size-body: 1.0625rem;
@@ -29,10 +30,14 @@
   --s6: 64px;
   --page-max: 1216px;
   --phone-break: 720px;
+  --stripe: 5px;
+  --stripe-line: 1.2px;
   --size-note: var(--size-small);
+  --stripes: repeating-linear-gradient(-45deg, #b45309 0 3.8px, #c67a42 3.8px 5px);
   --text-max: 68ch;
 }
 @media (max-width: 720px) { :root {
+  --size-hero: 2.75rem;
   --size-display: 1.75rem;
   --size-heading: 1.3125rem;
   --size-body: 1.0rem;
